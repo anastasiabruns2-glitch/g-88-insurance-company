@@ -3,14 +3,12 @@ import { Repository } from 'typeorm';
 import { User } from './user.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 
+
 @Injectable()
 export class UsersRepository {
   constructor(
     @InjectRepository(User)
     private readonly repository: Repository<User>
-  ) {}
-
-    private readonly repository: Repository<User>,
   ) {}
 
   //Methode, die User in die DB sichert:
