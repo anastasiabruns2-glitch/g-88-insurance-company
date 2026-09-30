@@ -3,7 +3,6 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Policy } from './policy.entity';
 
-
 @Injectable()
 export class PoliciesRepository {
   constructor(
