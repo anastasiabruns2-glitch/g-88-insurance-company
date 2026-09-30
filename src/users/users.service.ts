@@ -2,33 +2,39 @@ import { Injectable } from '@nestjs/common';
 import { UsersRepository } from './users.repository';
 import { User } from './user.entity';
 import { Role } from './enums/role.enum';
+import { UserDto } from './dto/user.dto';
+import { UsersMapper } from './dto/users.mapper';
+import { UserSaveDto } from './dto/user.save-dto';
+import { UserUpdateDto } from './dto/user.update-dto';
 
 @Injectable()
 export class UsersService {
-  constructor(private readonly repository: UsersRepository) {}
+  constructor(
+    private readonly repository: UsersRepository,
+    private readonly mapper: UsersMapper,
+  ) {}
 
-  //Methoden vom Service:
-  // Sichern der User: Logik
-  // Situation 2: Admin sichert den User selbst
-  // Business-Logik 1: Kunde bekommt automatisch die Role: Customer
-  // Business-Logik 2: Kunde soll automatisch active sein
-  async create(user: User): Promise<User> {
-    user.role = Role.CUSTOMER;
-    user.active = true;
-    return this.repository.save(user);
+  async create(saveDto: UserSaveDto): Promise<UserDto> {
+    const entity: User = this.mapper.mapDtoToEntity(saveDto);
+    entity.role = Role.CUSTOMER;
+    entity.active = true;
+    await this.repository.save(entity);
+    return this.mapper.mapEntityToDto(entity);
   }
 
-  //alle aktiven Users finden
-  async getAllActiveUsers(): Promise<User[]> {
-    return this.repository.findAllActive();
+  async getAllActiveUsers(): Promise<UserDto[]> {
+    const users: User[] = await this.repository.findAllActive();
+    return this.mapper.mapEntityListToDtoList(users);
   }
 
-  async getActiveUserById(id: number): Promise<User> {
+  async getActiveUserById(id: number): Promise<UserDto> {
+    const user: User = await this.getActiveEntityById(id);
+    return this.mapper.mapEntityToDto(user);
+  }
+
+  async getActiveEntityById(id: number): Promise<User> {
     const user: User | null = await this.repository.findById(id);
 
-    // Situ1 User nicht gefunden
-    // Situ2 User da, aber nicht active
-    // Situ3 User da und active
     if (!user || !user.active) {
       throw Error();
     }
@@ -36,37 +42,33 @@ export class UsersService {
     return user;
   }
 
-  //Änderung bei Usern machen
-  async update(id: number, user: User): Promise<void> {
+  async update(id: number, updateDto: UserUpdateDto): Promise<void> {
     const foundUser: User | null = await this.repository.findById(id);
 
     if (foundUser) {
-      foundUser.name = user.name;
+      foundUser.name = updateDto.newName;
       await this.repository.save(foundUser);
     }
   }
 
-  // Soft-delete: Role active auf false ändern, dadurch wird er nicht mehr beachtet
   async deleteById(id: number): Promise<void> {
-    const user: User = await this.getActiveUserById(id);
+    const user: User = await this.getActiveEntityById(id);
     user.active = false;
     await this.repository.save(user);
   }
 
-  //Wiederherstellung: von nicht active auf active setzen:
   async restoreById(id: number): Promise<void> {
-    const foundUser: User | null = await this.repository.findById(id);
+    const user: User | null = await this.repository.findById(id);
 
-    if (foundUser && !foundUser.active) {
-      foundUser.active = true;
-      await this.repository.save(foundUser);
+    if (user && !user.active) {
+      user.active = true;
+      await this.repository.save(user);
     }
   }
 
-  // Role setzen:
   async setRole(id: number, role: Role): Promise<void> {
-    const user: User = await this.getActiveUserById(id);
+    const user: User = await this.getActiveEntityById(id);
     user.role = role;
-    await  this.repository.save(user);
+    await this.repository.save(user);
   }
 }

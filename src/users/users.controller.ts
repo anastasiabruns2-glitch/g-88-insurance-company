@@ -11,31 +11,44 @@ import {
   Patch,
   Post,
 } from '@nestjs/common';
-import { User } from './user.entity';
 import { Role } from './enums/role.enum';
 import { UsersService } from './users.service';
+import { UserDto } from './dto/user.dto';
+import { UserSaveDto } from './dto/user.save-dto';
+import { UserUpdateDto } from './dto/user.update-dto';
+import { ApiOkResponse } from '@nestjs/swagger';
 
-// http://10.20.30.40:3001/users
+// localhost:3000/users
 @Controller('users')
 export class UsersController {
   constructor(private readonly service: UsersService) {}
 
-  // POST -> http://10.20.30.40:3001/users
+  // CRUD - Create Read Update Delete
   @Post()
-  async create(@Body() user: User): Promise<User> {
-    return this.service.create(user);
+  @HttpCode(HttpStatus.CREATED)
+  @ApiOkResponse({
+    type: UserDto,
+  })
+  async create(@Body() saveDto: UserSaveDto): Promise<UserDto> {
+    return this.service.create(saveDto);
   }
 
-  // GET 10.20.30.40:3000/users
   @Get()
-  async getAll(): Promise<User[]> {
+  @ApiOkResponse({
+    type: UserDto,
+    isArray: true,
+  })
+  async getAll(): Promise<UserDto[]> {
     return this.service.getAllActiveUsers();
   }
 
   // GET 10.20.30.40:3000/users?id=7 -> '7'
   // GET 10.20.30.40:3000/users/7 - предпочтительный подход для id
   @Get(':id')
-  async getById(@Param('id', ParseIntPipe) id: number): Promise<User> {
+  @ApiOkResponse({
+    type: UserDto,
+  })
+  async getById(@Param('id', ParseIntPipe) id: number): Promise<UserDto> {
     return this.service.getActiveUserById(id);
   }
 
@@ -43,15 +56,21 @@ export class UsersController {
   @HttpCode(HttpStatus.NO_CONTENT)
   async update(
     @Param('id', ParseIntPipe) id: number,
-    @Body() user: User,
+    @Body() updateDto: UserUpdateDto,
   ): Promise<void> {
-    await this.service.update(id, user);
+    await this.service.update(id, updateDto);
   }
 
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   async deleteById(@Param('id', ParseIntPipe) id: number): Promise<void> {
     await this.service.deleteById(id);
+  }
+
+  @Patch(':id')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async restoreById(@Param('id', ParseIntPipe) id: number): Promise<void> {
+    await this.service.restoreById(id);
   }
 
   // PATCH 10.20.30.40:3000/users/5/set-role/ADMIN
