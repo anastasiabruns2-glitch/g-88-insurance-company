@@ -1,0 +1,1042 @@
+{
+  "info": {
+    "_postman_id": "17b1b4d8-e484-4b9d-bcfb-b20e4e8e7986",
+    "name": "G-88-insurance-company",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57519817",
+    "_collection_link": "https://go.postman.co/collection/57519817-17b1b4d8-e484-4b9d-bcfb-b20e4e8e7986?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "POSITIVE",
+      "item": [
+        {
+          "name": "Users",
+          "item": [
+            {
+              "name": "Users_delete by id_positive (204)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 204\", function () {\n    pm.response.to.have.status(204);\n});\n\n"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"id\": {{id}}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/users/{{id}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users",
+                    "{{id}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Users_create customer (201)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });\n\npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data.id).to.be.a(\"number\"); \n    pm.expect(data.role).to.eql(\"CUSTOMER\"); \n    pm.expect(data.active).to.eql(true); \n    pm.collectionVariables.set(\"userId\", data.id); });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "inherit"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"postman-{{$timestamp}}-{{$randomInt}}@example.test\",\n  \"password\": \"Aa1234567!\",\n  \"name\": \"Postman Test User\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/users",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users"
+                  ]
+                },
+                "description": "Uses the collection Basic Auth credentials. The authenticated account must already be active and have role ADMIN or AGENT. This endpoint always creates a CUSTOMER; it cannot bootstrap an admin or agent."
+              },
+              "response": []
+            },
+            {
+              "name": "Users_get all active (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });\n\npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data).to.be.an(\"array\"); \n    pm.expect(data.some(user => user.id === Number(\n        pm.collectionVariables.get(\"userId\")))).to.eql(true); \n        });"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/users",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Users_get by id (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", function () { \n    pm.response.to.have.status(200); });\n\npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data.id).to.eql(Number(\n        pm.collectionVariables.get(\"userId\"))); \n        });"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/users/18",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users",
+                    "18"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Users_update name (204)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 404\", function () {\n    pm.response.to.have.status(404);\n});\n\npm.test(\"Response has error message\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property(\"error\", \"Not Found\");\n    pm.expect(jsonData).to.have.property(\"message\", \"Cannot PATCH /users\");\n});\n"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Bob\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/users/{{userId}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users",
+                    "{{userId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Users_set role ADMIN (204)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 204\", function () { \n    pm.response.to.have.status(204); });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3001/users/{{userId}}/set-role/ADMIN",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users",
+                    "{{userId}}",
+                    "set-role",
+                    "ADMIN"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Users_verify updated name (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", function () { \n    pm.response.to.have.status(200); });\n\npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data.name).to.eql(\"Bob\"); \n    });"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/users/{{userId}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users",
+                    "{{userId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Users_verify role (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", function () { \n    pm.response.to.have.status(200); });\n    \npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data.role).to.eql(\"ADMIN\"); });"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"test3@test.com\",\n    \"password\": \"1111\",\n    \"name\": \"Test User 3\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/users",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Cars",
+          "item": [
+            {
+              "name": "Cars - create (201)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });\n"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "function generateRandomVIN() {\n    // Erlaubte Zeichen für eine VIN (I, O, Q sind standardmäßig ausgeschlossen)\n    const chars = \"ABCDEFGHJKLMNPRSTUVWXYZ0123456789\";\n    let vin = \"\";\n    \n    // Generiert eine 17-stellige alphanumerische Kombination\n    for (let i = 0; i < 17; i++) {\n        vin += chars.charAt(Math.floor(Math.random() * chars.length));\n    }\n    return vin;\n}\n\n// Speichert die generierte VIN in einer Postman-Variable\npm.variables.set(\"randomVIN\", generateRandomVIN());\n"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"brand\": \"Trabant\",\n  \"model\": \"ghj\",\n  \"year\": 2026,\n  \"vin\": \"{{randomVIN}}\",\n  \"color\": \"blue\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/cars",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "cars"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cars - get all active (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", function () { \n    pm.response.to.have.status(200); });\n\npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data).to.be.an(\"array\"); \n    pm.expect(data.some(car => car.id === Number(\n        pm.collectionVariables.get(\"carId\")))).to.eql(true); \n        });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3001/cars",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "cars"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cars - get by id (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", function () { \n    pm.response.to.have.status(200); });\n\npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data.id).to.eql(Number(\n        pm.collectionVariables.get(\"carId\"))); \n        });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3001/cars",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "cars"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cars - update color (204)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 204\", function () { \n    pm.response.to.have.status(204); \n    });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"color\": \"green\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/cars/{{carId}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "cars",
+                    "{{carId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "??_Cars - set owner (204)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 204\", function () { \n    pm.response.to.have.status(204); \n    });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{$randomUUID}}@example.test\",\n  \"password\": \"TestPass-123!\",\n  \"name\": \"Test User {{$randomInt}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/users/{{userId}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users",
+                    "{{userId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cars - soft delete (204)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 204\", function () { \n    pm.response.to.have.status(204); \n    });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3001/cars/{{carId}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "cars",
+                    "{{carId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "??_Cars - restore (204)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 204\", function () { pm.response.to.have.status(204); });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3001/cars",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "cars"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cars - verify restored car (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", function () { \n    pm.response.to.have.status(200); \n    });\n\npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data.active).to.eql(true); \n    pm.expect(data.color).to.eql(\"green\"); \n    });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3001/cars",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "cars"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Users - final state",
+          "item": [
+            {
+              "name": "??_Users - soft delete (204; run last)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 204\", function () { \n    pm.response.to.have.status(204); \n    });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"test2@test.com\",\n  \"password\": \"1111\",\n  \"name\": \"Test User 2\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/users/2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users",
+                    "2"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Policies",
+          "item": [
+            {
+              "name": "Policies - create CASCO (201)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 201\", function () { \n    pm.response.to.have.status(201); \n    });\n\npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data.id).to.be.a(\"number\"); \n    pm.expect(data.active).to.eql(true); \n    pm.collectionVariables.set(\"policyId\", data.id); \n    });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"type\": \"CASCO\",\n  \"holder\": {\n    \"id\": {{userId}}\n  },\n  \"agent\": {\n    \"id\": {{userId}}\n  },\n  \"coverageInCents\": 250000,\n  \"issuedAt\": \"2026-01-01T00:00:00.000Z\",\n  \"expiresAt\": \"2027-01-01T00:00:00.000Z\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/policies",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "policies"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Policies - get all active (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", function () { \n    pm.response.to.have.status(200); \n    });\n\npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data).to.be.an(\"array\"); \n    pm.expect(data.some(policy => policy.id === Number(\n        pm.collectionVariables.get(\"policyId\")))).to.eql(true); \n        });"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\n    {\"policy1\": \"InsuranceType.CASCO\"}, \n    {\"policy2\": \"InsuranceType.LIABILITY\"}\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/policies",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "policies"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Policies - get by id (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", function () { \n    pm.response.to.have.status(200); \n    });\n\npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data.id).to.eql(Number(\n        pm.collectionVariables.get(\"policyId\"))); \n        });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3001/policies/{{policyId}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "policies",
+                    "{{policyId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "??_Policies - add car (204)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 204\", function () { \n    pm.response.to.have.status(204); \n    });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\n    {\"policy1\": \"InsuranceType.CASCO\"}, \n    {\"policy2\": \"InsuranceType.LIABILITY\"}\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/policies",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "policies"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Policies - verify attached car (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", function () { \n    pm.response.to.have.status(200); \n    });\n\npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data.cars.map(car => car.id)).to.include(Number(\n        pm.collectionVariables.get(\"carId\"))); \n        });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3001/policies",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "policies"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Policies - soft delete (204)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 204\", function () { \n    pm.response.to.have.status(204); \n    });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3001/policies/{{policyId}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "policies",
+                    "{{policyId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "??_Policies - restore (204)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 204\", function () { \n    pm.response.to.have.status(204); \n    });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3001/policies/{{policyId}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "policies",
+                    "{{policyId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Policies - verify restored policy (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", function () { \n    pm.response.to.have.status(200); \n    });\n\npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data.active).to.eql(true); \n    });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3001/policies",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "policies"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "anastasia@test.com",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{PASSWORD_Auth}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "id",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "carId",
+      "value": ""
+    },
+    {
+      "key": "policyId",
+      "value": ""
+    },
+    {
+      "key": "PASSWORD_Auth",
+      "secret": true
+    },
+    {
+      "key": "USERNAME_Auth",
+      "secret": true
+    },
+    {
+      "key": "psw_auth_2",
+      "secret": true,
+      "source": {
+        "provider": "postman",
+        "postman": {
+          "type": "local",
+          "secretId": "94e34f2c-03f9-48cf-bbc4-5aa8aab3c556",
+          "vaultId": "local"
+        }
+      }
+    }
+  ]
+}
