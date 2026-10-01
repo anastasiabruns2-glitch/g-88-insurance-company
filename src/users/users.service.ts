@@ -9,6 +9,8 @@ import { UserUpdateDto } from './dto/user.update-dto';
 import { EntitySaveException } from '../exceptions/types/entity-save.exception';
 import { EntityNotFoundException } from '../exceptions/types/entity-not-found.exception';
 import { EntityUpdateException } from '../exceptions/types/entity-update.exception';
+import * as bcrypt from 'bcrypt';
+import { UserIsNotConfirmedException } from '../exceptions/types/user-is-not-confirmed.exception';
 
 @Injectable()
 export class UsersService {
@@ -23,6 +25,7 @@ export class UsersService {
     }
 
     const entity: User = this.mapper.mapDtoToEntity(saveDto);
+    entity.password = await bcrypt.hash(entity.password, 10);
     entity.role = Role.CUSTOMER;
     entity.active = true;
     await this.repository.save(entity);
@@ -93,5 +96,19 @@ export class UsersService {
 
     user.role = role;
     await this.repository.save(user);
+  }
+
+  async getConfirmedByEmail(email: string): Promise<User> {
+    const user: User | null = await this.repository.findByEmail(email);
+
+    if (!user) {
+      throw new EntityNotFoundException(User.name, undefined, email);
+    }
+
+    if (!user.active) {
+      throw new UserIsNotConfirmedException(email);
+    }
+
+    return user;
   }
 }

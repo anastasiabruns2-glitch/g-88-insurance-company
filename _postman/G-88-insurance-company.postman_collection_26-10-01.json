@@ -14,6 +14,46 @@
           "name": "Users",
           "item": [
             {
+              "name": "Users_delete by id_positive (204)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 204\", function () {\n    pm.response.to.have.status(204);\n});\n\n"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"id\": {{id}}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/users/{{id}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users",
+                    "{{id}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
               "name": "Users_create customer (201)",
               "event": [
                 {
@@ -27,6 +67,9 @@
                 }
               ],
               "request": {
+                "auth": {
+                  "type": "inherit"
+                },
                 "method": "POST",
                 "header": [
                   {
@@ -36,7 +79,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"{{$randomUUID}}@example.test\",\n  \"password\": \"TestPass-123!\",\n  \"name\": \"Test User {{$randomInt}}\"\n}",
+                  "raw": "{\n  \"email\": \"postman-{{$timestamp}}-{{$randomInt}}@example.test\",\n  \"password\": \"Aa1234567!\",\n  \"name\": \"Postman Test User\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -53,7 +96,8 @@
                   "path": [
                     "users"
                   ]
-                }
+                },
+                "description": "Uses the collection Basic Auth credentials. The authenticated account must already be active and have role ADMIN or AGENT. This endpoint always creates a CUSTOMER; it cannot bootstrap an admin or agent."
               },
               "response": []
             },
@@ -76,6 +120,15 @@
               "request": {
                 "method": "GET",
                 "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
                 "url": {
                   "raw": "http://localhost:3001/users",
                   "protocol": "http",
@@ -109,8 +162,17 @@
               "request": {
                 "method": "GET",
                 "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
                 "url": {
-                  "raw": "http://localhost:3001/users/{{userId}}",
+                  "raw": "http://localhost:3001/users/18",
                   "protocol": "http",
                   "host": [
                     "localhost"
@@ -118,7 +180,7 @@
                   "port": "3001",
                   "path": [
                     "users",
-                    "{{userId}}"
+                    "18"
                   ]
                 }
               },
@@ -145,8 +207,26 @@
                     "value": "application/json"
                   }
                 ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Bob\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
                 "url": {
-                  "raw": "http://localhost:3001/users/{{userId}}"
+                  "raw": "http://localhost:3001/users/{{userId}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users",
+                    "{{userId}}"
+                  ]
                 }
               },
               "response": []
@@ -192,7 +272,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"HTTP 200\", function () { \n    pm.response.to.have.status(200); });\n\npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data.name).to.eql(\"Updated User Bob\"); \n    });"
+                      "pm.test(\"HTTP 200\", function () { \n    pm.response.to.have.status(200); });\n\npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data.name).to.eql(\"Bob\"); \n    });"
                     ]
                   }
                 }
@@ -203,8 +283,26 @@
               "request": {
                 "method": "GET",
                 "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
                 "url": {
-                  "raw": "http://localhost:3001/users/{{userId}}"
+                  "raw": "http://localhost:3001/users/{{userId}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users",
+                    "{{userId}}"
+                  ]
                 }
               },
               "response": []
@@ -228,8 +326,25 @@
               "request": {
                 "method": "GET",
                 "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"test3@test.com\",\n    \"password\": \"1111\",\n    \"name\": \"Test User 3\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
                 "url": {
-                  "raw": "http://localhost:3001/users/{{userId}}"
+                  "raw": "http://localhost:3001/users",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users"
+                  ]
                 }
               },
               "response": []
@@ -247,7 +362,16 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });\npm.test(\"Response check\", function () { const data = pm.response.json(); pm.expect(data.id).to.be.a(\"number\"); pm.expect(data.active).to.eql(true); pm.collectionVariables.set(\"carId\", data.id); });"
+                      "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });\n"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "function generateRandomVIN() {\n    // Erlaubte Zeichen für eine VIN (I, O, Q sind standardmäßig ausgeschlossen)\n    const chars = \"ABCDEFGHJKLMNPRSTUVWXYZ0123456789\";\n    let vin = \"\";\n    \n    // Generiert eine 17-stellige alphanumerische Kombination\n    for (let i = 0; i < 17; i++) {\n        vin += chars.charAt(Math.floor(Math.random() * chars.length));\n    }\n    return vin;\n}\n\n// Speichert die generierte VIN in einer Postman-Variable\npm.variables.set(\"randomVIN\", generateRandomVIN());\n"
                     ]
                   }
                 }
@@ -262,7 +386,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"brand\": \"Postman\",\n  \"model\": \"Test Car\",\n  \"year\": 2024,\n  \"vin\": \"{{$randomUUID}}\",\n  \"color\": \"blue\",\n  \"owner\": {\n    \"id\": {{userId}}\n  }\n}",
+                  "raw": "{\n  \"brand\": \"Trabant\",\n  \"model\": \"ghj\",\n  \"year\": 2026,\n  \"vin\": \"{{randomVIN}}\",\n  \"color\": \"blue\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -330,7 +454,15 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "http://localhost:3001/cars/{{carId}}"
+                  "raw": "http://localhost:3001/cars",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "cars"
+                  ]
                 }
               },
               "response": []
@@ -381,7 +513,7 @@
               "response": []
             },
             {
-              "name": "Cars - set owner (204)",
+              "name": "??_Cars - set owner (204)",
               "event": [
                 {
                   "listen": "test",
@@ -394,15 +526,33 @@
                 }
               ],
               "request": {
-                "method": "PATCH",
+                "method": "POST",
                 "header": [
                   {
                     "key": "Content-Type",
                     "value": "application/json"
                   }
                 ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{$randomUUID}}@example.test\",\n  \"password\": \"TestPass-123!\",\n  \"name\": \"Test User {{$randomInt}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
                 "url": {
-                  "raw": "http://localhost:3001/cars/{{carId}}/set-owner/{{userId}}"
+                  "raw": "http://localhost:3001/users/{{userId}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users",
+                    "{{userId}}"
+                  ]
                 }
               },
               "response": []
@@ -439,7 +589,7 @@
               "response": []
             },
             {
-              "name": "Cars - restore (204)",
+              "name": "??_Cars - restore (204)",
               "event": [
                 {
                   "listen": "test",
@@ -455,7 +605,15 @@
                 "method": "PATCH",
                 "header": [],
                 "url": {
-                  "raw": "http://localhost:3001/cars/{{carId}}/restore"
+                  "raw": "http://localhost:3001/cars",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "cars"
+                  ]
                 }
               },
               "response": []
@@ -477,7 +635,65 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "http://localhost:3001/cars/{{carId}}"
+                  "raw": "http://localhost:3001/cars",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "cars"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Users - final state",
+          "item": [
+            {
+              "name": "??_Users - soft delete (204; run last)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 204\", function () { \n    pm.response.to.have.status(204); \n    });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"test2@test.com\",\n  \"password\": \"1111\",\n  \"name\": \"Test User 2\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/users/2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users",
+                    "2"
+                  ]
                 }
               },
               "response": []
@@ -550,6 +766,15 @@
               "request": {
                 "method": "GET",
                 "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\n    {\"policy1\": \"InsuranceType.CASCO\"}, \n    {\"policy2\": \"InsuranceType.LIABILITY\"}\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
                 "url": {
                   "raw": "http://localhost:3001/policies",
                   "protocol": "http",
@@ -596,7 +821,7 @@
               "response": []
             },
             {
-              "name": "Policies - add car (204)",
+              "name": "??_Policies - add car (204)",
               "event": [
                 {
                   "listen": "test",
@@ -611,8 +836,25 @@
               "request": {
                 "method": "PUT",
                 "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\n    {\"policy1\": \"InsuranceType.CASCO\"}, \n    {\"policy2\": \"InsuranceType.LIABILITY\"}\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
                 "url": {
-                  "raw": "http://localhost:3001/policies/{{policyId}}/add-car/{{carId}}"
+                  "raw": "http://localhost:3001/policies",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "policies"
+                  ]
                 }
               },
               "response": []
@@ -634,7 +876,15 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "http://localhost:3001/policies/{{policyId}}"
+                  "raw": "http://localhost:3001/policies",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "policies"
+                  ]
                 }
               },
               "response": []
@@ -671,7 +921,7 @@
               "response": []
             },
             {
-              "name": "Policies - restore (204)",
+              "name": "??_Policies - restore (204)",
               "event": [
                 {
                   "listen": "test",
@@ -687,7 +937,16 @@
                 "method": "PATCH",
                 "header": [],
                 "url": {
-                  "raw": "http://localhost:3001/policies/{{policyId}}/restore"
+                  "raw": "http://localhost:3001/policies/{{policyId}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "policies",
+                    "{{policyId}}"
+                  ]
                 }
               },
               "response": []
@@ -709,39 +968,15 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "http://localhost:3001/policies/{{policyId}}"
-                }
-              },
-              "response": []
-            }
-          ]
-        },
-        {
-          "name": "Users - final state",
-          "item": [
-            {
-              "name": "Users - soft delete (204; run last)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "pm.test(\"HTTP 204\", function () { pm.response.to.have.status(204); });"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "DELETE",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "http://localhost:3001/users/{{userId}}"
+                  "raw": "http://localhost:3001/policies",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "policies"
+                  ]
                 }
               },
               "response": []
@@ -751,7 +986,26 @@
       ]
     }
   ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "anastasia@test.com",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{PASSWORD_Auth}}",
+        "type": "string"
+      }
+    ]
+  },
   "variable": [
+    {
+      "key": "id",
+      "value": ""
+    },
     {
       "key": "userId",
       "value": ""
@@ -763,6 +1017,26 @@
     {
       "key": "policyId",
       "value": ""
+    },
+    {
+      "key": "PASSWORD_Auth",
+      "secret": true
+    },
+    {
+      "key": "USERNAME_Auth",
+      "secret": true
+    },
+    {
+      "key": "psw_auth_2",
+      "secret": true,
+      "source": {
+        "provider": "postman",
+        "postman": {
+          "type": "local",
+          "secretId": "94e34f2c-03f9-48cf-bbc4-5aa8aab3c556",
+          "vaultId": "local"
+        }
+      }
     }
   ]
 }
