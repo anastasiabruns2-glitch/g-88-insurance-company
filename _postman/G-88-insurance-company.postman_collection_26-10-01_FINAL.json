@@ -1,0 +1,1420 @@
+{
+  "info": {
+    "_postman_id": "17b1b4d8-e484-4b9d-bcfb-b20e4e8e7986",
+    "name": "G-88-insurance-company",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57519817",
+    "_collection_link": "https://go.postman.co/collection/57519817-17b1b4d8-e484-4b9d-bcfb-b20e4e8e7986?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "POSITIVE",
+      "item": [
+        {
+          "name": "Users",
+          "item": [
+            {
+              "name": "01_Users_create customer (201)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 201\", function () {\n    pm.response.to.have.status(201);\n});\n\npm.test(\"Check the response and save the new ID\", function () {\n    const data = pm.response.json();\n\n    pm.expect(pm.response.code).to.eql(201);\n    pm.expect(data.id).to.be.a(\"number\");\n    pm.expect(data.role).to.eql(\"CUSTOMER\");\n\n    pm.collectionVariables.set(\"id\", data.id);\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"test-{{$randomInt}}@example.test\",\n  \"password\": \"Qwert123!\",\n  \"name\": \"{{$randomFirstName}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/users",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "02_Users_get all active (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Response check\", function () {\n    const jsonData = pm.response.json();\n    pm.expect(Array.isArray(jsonData)).to.be.true;\n    pm.expect(jsonData.length).to.be.above(0);\n});\n"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/users",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "03_Users_get by id (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", function () { \n    pm.response.to.have.status(200); });\n\npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data.id).to.eql(Number(\n        pm.collectionVariables.get(\"id\"))); \n        });"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/users/{{id}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users",
+                    "{{id}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "04_Users_update name (204)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 204 – User updated\", function () {\n  pm.response.to.have.status(204);\n});\n\npm.test(\"Response-Body is empty\", function () {\n  pm.expect(pm.response.text()).to.eql(\"\");\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"newName\": \"Bob Dedalan\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/users/{{id}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users",
+                    "{{id}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "05_Users_delete by id_positive (204)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "console.log(\"DELETE Status:\", pm.response.code);\nconsole.log(\"DELETE URL:\", pm.request.url.toString());\n\npm.test(\"Soft-Delete successfull\", function () {\n    pm.response.to.have.status(204);\n});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "// Alte ID entfernen.\npm.collectionVariables.unset(\"id\");\n\ntry {\n    const response = await pm.sendRequest({\n        url: \"http://localhost:3001/users\",\n        method: \"POST\",\n        header: {\n            \"Content-Type\": \"application/json\",\n            \"Authorization\": \"Basic \" + btoa(\n                pm.variables.get(\"USERNAME_Auth\") + \":\" +\n                pm.variables.get(\"PASSWORD_Auth\")\n            )\n        },\n        body: {\n            mode: \"raw\",\n            raw: JSON.stringify({\n                email: `test-${Date.now()}@example.test`,\n                password: \"Qwert123!\",\n                name: pm.variables.replaceIn(\"{{$randomFirstName}}\")\n            })\n        }\n    });\n\n    pm.test(\"Pre-request: User created (201)\", function () {\n        pm.expect(\n            response.code,\n            response.text()\n        ).to.eql(201);\n    });\n\n    if (response.code !== 201) {\n        throw new Error(\n            `Create: HTTP ${response.code} – ${response.text()}`\n        );\n    }\n\n    const user = response.json();\n\n    if (typeof user.id !== \"number\") {\n        throw new Error(\"Create does not provide a valid user ID.\");\n    }\n\n    pm.collectionVariables.set(\"id\", user.id);\n    pm.variables.set(\"id\", user.id);\n\n    pm.request.url.update(\n        `http://localhost:3001/users/${user.id}`\n    );\n} catch (error) {\n    pm.execution.skipRequest();\n    throw error;\n};"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/users/{{id}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users",
+                    "{{id}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "06_Users_restore customer (204)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"User restored: HTTP 204\", function () {\n    pm.response.to.have.status(204);\n});\n\npm.test(\"Response-Body is empty\", function () {\n    pm.expect(pm.response.text()).to.eql(\"\");\n});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.unset(\"id\");\npm.variables.unset(\"id\");\n\nconst baseUrl = \"http://localhost:3001\";\nconst header = {\n    \"Content-Type\": \"application/json\",\n    \"Authorization\": \"Basic \" + btoa(\n        pm.variables.get(\"USERNAME_Auth\") + \":\" +\n        pm.variables.get(\"PASSWORD_Auth\")\n    )\n};\n\ntry {\n    // 1. Create Test-User\n    const createResponse = await pm.sendRequest({\n        url: `${baseUrl}/users`,\n        method: \"POST\",\n        header,\n        body: {\n            mode: \"raw\",\n            raw: JSON.stringify({\n                email: `test-${Date.now()}@example.test`,\n                password: \"Qwert123!\",\n                name: pm.variables.replaceIn(\"{{$randomFirstName}}\")\n            })\n        }\n    });\n\n    if (createResponse.code !== 201) {\n        throw new Error(\n            `Create: HTTP ${createResponse.code} – ${createResponse.text()}`\n        );\n    }\n\n    const user = createResponse.json();\n\n    if (!Number.isInteger(user.id)) {\n        throw new Error(\"Create does not provide a valid user ID.\");\n    }\n\n    console.log(\"CREATE Status:\", createResponse.code);\n    console.log(\"CREATE Body:\", createResponse.text());\n\n    // 2. Soft-Delete Test-User\n    const deleteResponse = await pm.sendRequest({\n        url: `${baseUrl}/users/${user.id}`,\n        method: \"DELETE\",\n        header\n    });\n\n    if (deleteResponse.code !== 204) {\n        throw new Error(\n            `Delete: HTTP ${deleteResponse.code} – ${deleteResponse.text()}`\n        );\n    }\n\n    // 3. Set the ID for the subsequent restore request.\n    pm.collectionVariables.set(\"id\", user.id);\n    pm.variables.set(\"id\", user.id);\n\n    pm.request.url.update(\n        `${baseUrl}/users/${user.id}/restore`\n    );\n} catch (error) {\n    console.error(\"Restore preparation failed:\", error);\n    pm.execution.skipRequest();\n    throw error;\n}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "http://localhost:3001/users/{{id}}/restore",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users",
+                    "{{id}}",
+                    "restore"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "07_Users_set role ADMIN (204)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 204 – Role set to ADMIN\", function () {\n  pm.response.to.have.status(204);\n});\n\npm.test(\"Response-Body is empty\", function () {\n  pm.expect(pm.response.text()).to.eql(\"\");\n});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "// Alte ID entfernen.\npm.collectionVariables.unset(\"id\");\n\ntry {\n    const response = await pm.sendRequest({\n        url: \"http://localhost:3001/users\",\n        method: \"POST\",\n        header: {\n            \"Content-Type\": \"application/json\",\n            \"Authorization\": \"Basic \" + btoa(\n                pm.variables.get(\"USERNAME_Auth\") + \":\" +\n                pm.variables.get(\"PASSWORD_Auth\")\n            )\n        },\n        body: {\n            mode: \"raw\",\n            raw: JSON.stringify({\n                email: `test-${Date.now()}@example.test`,\n                password: \"Qwert123!\",\n                name: pm.variables.replaceIn(\"{{$randomFirstName}}\")\n            })\n        }\n    });\n\n    pm.test(\"Pre-request: created (201)\", function () {\n        pm.expect(\n            response.code,\n            response.text()\n        ).to.eql(201);\n    });\n\n    if (response.code !== 201) {\n        throw new Error(\n            `Create: HTTP ${response.code} – ${response.text()}`\n        );\n    }\n\n    const user = response.json();\n\n    if (typeof user.id !== \"number\") {\n        throw new Error(\"Create does not provide a valid user ID.\");\n    }\n\n    pm.collectionVariables.set(\"id\", user.id);\n    pm.variables.set(\"id\", user.id);\n\n    pm.request.url.update(\n        `http://localhost:3001/users/${user.id}/set-role/ADMIN`\n    );\n} catch (error) {\n    pm.execution.skipRequest();\n    throw error;\n}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3001/users/{{id}}/set-role/ADMIN",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users",
+                    "{{id}}",
+                    "set-role",
+                    "ADMIN"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Cars",
+          "item": [
+            {
+              "name": "01_Cars_create (201)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });\n\npm.test(\"Check the response and save the new ID\", function () {\n    const data = pm.response.json();\n\n    pm.expect(pm.response.code).to.eql(201);\n    pm.expect(data.id).to.be.a(\"number\");\n\n    pm.collectionVariables.set(\"carId\", data.id);\n});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "function generateRandomVIN() {\n    // Allowed characters for a VIN (I, O, and Q are excluded by default)\n    const chars = \"ABCDEFGHJKLMNPRSTUVWXYZ0123456789\";\n    let vin = \"\";\n    \n    // Generates a 17-character alphanumeric combination\n    for (let i = 0; i < 17; i++) {\n        vin += chars.charAt(Math.floor(Math.random() * chars.length));\n    }\n    return vin;\n}\n\n// Saves the generated VIN in a Postman variable.\npm.variables.set(\"randomVIN\", generateRandomVIN());\n"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"brand\": \"Honday\",\n  \"model\": \"FRT\",\n  \"year\": 2024,\n  \"vin\": \"{{randomVIN}}\",\n  \"color\": \"maritime\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/cars",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "cars"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "02_Cars_get all active (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", function () { \n    pm.response.to.have.status(200); });\n\npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data).to.be.an(\"array\"); \n    pm.expect(data.some(car => car.id === Number(\n        pm.collectionVariables.get(\"carId\")))).to.eql(true); \n        });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3001/cars",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "cars"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "03_Cars_get by id (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", function () { \n    pm.response.to.have.status(200); });\n\npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data.id).to.eql(Number(\n        pm.collectionVariables.get(\"carId\"))); \n        });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3001/cars/{{carId}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "cars",
+                    "{{carId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "04_Cars_update color (204)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 204\", function () { \n    pm.response.to.have.status(204); \n    });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"newColor\": \"red\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/cars/{{carId}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "cars",
+                    "{{carId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "05_Cars_delete (204)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "console.log(\"DELETE Status:\", pm.response.code);\nconsole.log(\"DELETE URL:\", pm.request.url.toString());\n\npm.test(\"Soft-Delete successfull\", function () {\n    pm.response.to.have.status(204);\n});\n\npm.test(\"Response-Body is empty\", function () {\n    pm.expect(pm.response.text()).to.eql(\"\");\n});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "// Delete old ID.\npm.collectionVariables.unset(\"carId\");\n\n// create a Random-VIN \nfunction generateRandomVIN() {\n    // Allowed characters for a VIN (I, O, and Q are excluded by default)\n    const chars = \"ABCDEFGHJKLMNPRSTUVWXYZ0123456789\";\n    let vin = \"\";\n    \n    // Generates a 17-character alphanumeric combination\n    for (let i = 0; i < 17; i++) {\n        vin += chars.charAt(Math.floor(Math.random() * chars.length));\n    }\n    return vin;\n}\n\n// Saves the generated VIN in a Postman variable.\npm.variables.set(\"randomVIN\", generateRandomVIN());\n\ntry {\n    const response = await pm.sendRequest(\n        {\n        url: \"http://localhost:3001/cars\",\n        method: \"POST\",\n        header: {\n            \"Content-Type\": \"application/json\",\n            \"Authorization\": \"Basic \" + btoa(\n                pm.variables.get(\"USERNAME_Auth\") + \":\" +\n                pm.variables.get(\"PASSWORD_Auth\")\n            )\n        },\n        body: {\n            mode: \"raw\",\n            raw: JSON.stringify({\n                brand: `Audi`,\n                model: `CR-V`,\n                year: 2026,\n                vin: pm.variables.replaceIn(\"{{randomVIN}}\"),\n                color: `blue`\n            })\n        }\n    });\n\n    console.log(\"CREATE Status:\", response.code);\n    console.log(\"CREATE Body:\", response.text());\n\n    pm.test(\"Pre-request: Car created (201)\", function () {\n        pm.expect(\n            response.code,\n            response.text()\n        ).to.eql(201);\n    });\n\n    if (response.code !== 201) {\n        throw new Error(\n            `Create: HTTP ${response.code} – ${response.text()}`\n        );\n    }\n\n    const car = response.json();\n\n    if (typeof car.id !== \"number\") {\n        throw new Error(\"Create does not provide a valid car ID.\");\n    }\n\n    pm.collectionVariables.set(\"carId\", car.id);\n    pm.variables.set(\"carId\", car.id);\n\n    pm.request.url.update(\n        `http://localhost:3001/cars/${car.id}`\n    );\n} catch (error) {\n    pm.execution.skipRequest();\n    throw error;\n};"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/cars/{{carId}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "cars",
+                    "{{carId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "06_Cars_restore (204)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "console.log(\"DELETE Status:\", pm.response.code);\nconsole.log(\"DELETE URL:\", pm.request.url.toString());\n\npm.test(\"Soft-Delete successfull\", function () {\n    pm.response.to.have.status(204);\n});\n\npm.test(\"Response-Body is empty\", function () {\n    pm.expect(pm.response.text()).to.eql(\"\");\n});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.unset(\"carId\");\npm.variables.unset(\"carId\");\n\nconst baseUrl = \"http://localhost:3001\";\nconst header = {\n    \"Content-Type\": \"application/json\",\n    \"Authorization\": \"Basic \" + btoa(\n        pm.variables.get(\"USERNAME_Auth\") + \":\" +\n        pm.variables.get(\"PASSWORD_Auth\")\n    )\n};\n\n// create a Random-VIN \nfunction generateRandomVIN() {\n    // Allowed characters for a VIN (I, O, and Q are excluded by default)\n    const chars = \"ABCDEFGHJKLMNPRSTUVWXYZ0123456789\";\n    let vin = \"\";\n    \n    // Generates a 17-character alphanumeric combination\n    for (let i = 0; i < 17; i++) {\n        vin += chars.charAt(Math.floor(Math.random() * chars.length));\n    }\n    return vin;\n}\n\n// Saves the generated VIN in a Postman variable.\npm.variables.set(\"randomVIN\", generateRandomVIN());\n\ntry {\n    // 1. Create Test-Car\n    const createResponse = await pm.sendRequest({\n        url: `${baseUrl}/cars`,\n        method: \"POST\",\n        header,\n        body: {\n            mode: \"raw\",\n            raw: JSON.stringify({\n                brand: `Audi`,\n                model: `CR-V`,\n                year: 2026,\n                vin: pm.variables.replaceIn(\"{{randomVIN}}\"),\n                color: `blue`\n            })\n        }\n    });\n\n    if (createResponse.code !== 201) {\n        throw new Error(\n            `Create: HTTP ${createResponse.code} – ${createResponse.text()}`\n        );\n    }\n\n    const car = createResponse.json();\n\n    if (!Number.isInteger(car.id)) {\n        throw new Error(\"Create does not provide a valid car ID.\");\n    }\n\n    console.log(\"CREATE Status:\", createResponse.code);\n    console.log(\"CREATE Body:\", createResponse.text());\n\n    // 2. Soft-Delete Test-car\n    const deleteResponse = await pm.sendRequest({\n        url: `${baseUrl}/cars/${car.id}`,\n        method: \"DELETE\",\n        header\n    });\n\n    if (deleteResponse.code !== 204) {\n        throw new Error(\n            `Delete: HTTP ${deleteResponse.code} – ${deleteResponse.text()}`\n        );\n    }\n\n    // 3. Set the ID for the subsequent restore request.\n    pm.collectionVariables.set(\"carId\", car.id);\n    pm.variables.set(\"carId\", car.id);\n\n    pm.request.url.update(\n        `${baseUrl}/cars/${car.id}/restore`\n    );\n} catch (error) {\n    console.error(\"Restore preparation failed:\", error);\n    pm.execution.skipRequest();\n    throw error;\n}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3001/cars",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "cars"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "07_Cars_set owner (204)",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const baseUrl = \"http://localhost:3001\";\n\ntry {\n    // Gleiche Zugangsdaten wie beim PATCH verwenden.\n    const username = pm.collectionVariables.get(\"USERNAME_Auth\");\n    const password = await pm.vault.get(\"PASSWORD_Auth\");\n\n    if (!username || !password) {\n        throw new Error(\"Username oder Vault-Passwort fehlt.\");\n    }\n\n    const auth = {\n        type: \"basic\",\n        basic: [\n            { key: \"username\", value: username, type: \"string\" },\n            { key: \"password\", value: password, type: \"string\" }\n        ]\n    };\n\n    async function createEntity(path, body) {\n        const response = await pm.sendRequest({\n            url: baseUrl + path,\n            method: \"POST\",\n            auth: auth,\n            header: {\n                \"Content-Type\": \"application/json\"\n            },\n            body: {\n                mode: \"raw\",\n                raw: JSON.stringify(body)\n            }\n        });\n\n        console.log(`POST ${path}: Status ${response.code}`);\n\n        if (response.code < 200 || response.code >= 300) {\n            throw new Error(\n                `POST ${path}: ${response.code} – ${response.text()}`\n            );\n        }\n\n        const entity = response.json();\n\n        if (!Number.isInteger(entity.id) || entity.id <= 0) {\n            throw new Error(`POST ${path}: Keine gültige ID erhalten.`);\n        }\n\n        return entity;\n    }\n\n    // Eindeutige E-Mail und VIN pro Durchlauf.\n    const uniqueId = pm.variables.replaceIn(\"{{$guid}}\");\n    const vin = uniqueId.replace(/-/g, \"\").slice(0, 17).toUpperCase();\n\n    // 1. User erzeugen.\n    const user = await createEntity(\"/users\", {\n        email: `test-${uniqueId}@example.test`,\n        password: \"Qwert123!\",\n        name: pm.variables.replaceIn(\"{{$randomFirstName}}\")\n    });\n\n    // 2. Auto ohne Owner erzeugen.\n    const car = await createEntity(\"/cars\", {\n        brand: \"Honday\",\n        model: \"FRT\",\n        year: 2024,\n        vin: vin,\n        color: \"maritime\"\n    });\n\n    // 3. Beide IDs in der Collection speichern.\n    pm.collectionVariables.set(\"newOwnerId\", String(user.id));\n    pm.collectionVariables.set(\"carId\", String(car.id));\n\n    // Auch für diesen Request die frischen Werte verwenden.\n    pm.variables.set(\"newOwnerId\", String(user.id));\n    pm.variables.set(\"carId\", String(car.id));\n\n    console.log(\"Setup erfolgreich:\", {\n        carId: car.id,\n        newOwnerId: user.id\n    });\n\n} catch (error) {\n    console.error(\"Setup fehlgeschlagen:\", error.message);\n\n    pm.test(\"Testdaten wurden erfolgreich erstellt\", function () {\n        throw error;\n    });\n\n    // Bei Setup-Fehler keinen PATCH senden.\n    pm.execution.skipRequest();\n    throw error;\n}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Cars_set-owner: Status 204\", function () {\n    pm.response.to.have.status(204);\n});\n\npm.test(\"Cars_set-owner: Response-Body ist leer\", function () {\n    pm.expect(pm.response.text()).to.equal(\"\");\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3001/cars/{{carId}}/set-owner/{{newOwnerId}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "cars",
+                    "{{carId}}",
+                    "set-owner",
+                    "{{newOwnerId}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Policies",
+          "item": [
+            {
+              "name": "01_Policies - create CASCO (201)",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const baseUrl = pm.variables.replaceIn(\"{{policyBaseUrl}}\").replace(/\\/$/, \"\");",
+                      "const mode = \"create\";",
+                      "const keys = [\"agentId\", \"holderId\", \"policyId\", \"policyCarId\", \"policyIssuedAt\", \"policyExpiresAt\"];",
+                      "for (const key of keys) {",
+                      "    pm.collectionVariables.unset(key);",
+                      "    pm.variables.unset(key);",
+                      "}",
+                      "function save(key, value) {",
+                      "    pm.collectionVariables.set(key, String(value));",
+                      "    pm.variables.set(key, String(value));",
+                      "}",
+                      "try {",
+                      "    const username = pm.variables.get(\"USERNAME_Auth\");",
+                      "    const password = await pm.vault.get(\"PASSWORD_Auth\");",
+                      "    if (!username || !password) throw new Error(\"ADMIN-Zugangsdaten fehlen: USERNAME_Auth und Vault PASSWORD_Auth.\");",
+                      "    const auth = { type: \"basic\", basic: [",
+                      "        { key: \"username\", value: username, type: \"string\" },",
+                      "        { key: \"password\", value: password, type: \"string\" }",
+                      "    ] };",
+                      "    async function send(method, path, expected, body) {",
+                      "        const request = {url: baseUrl + path, method, auth, header: {\"Content-Type\": \"application/json\"}};",
+                      "        if (body !== undefined) request.body = {mode: \"raw\", raw: JSON.stringify(body)};",
+                      "        const response = await pm.sendRequest(request);",
+                      "        pm.test(`Setup: ${method} ${path} → ${expected}`, () => {",
+                      "            pm.expect(response.code, response.text()).to.equal(expected);",
+                      "        });",
+                      "        if (response.code !== expected) throw new Error(`${method} ${path}: HTTP ${response.code} – ${response.text()}`);",
+                      "        return response;",
+                      "    }",
+                      "    function validId(entity) {",
+                      "        if (!Number.isInteger(entity.id) || entity.id <= 0) throw new Error(\"Setup: Ungültige Entity-ID.\");",
+                      "        return entity.id;",
+                      "    }",
+                      "    async function createUser(name) {",
+                      "        const guid = pm.variables.replaceIn(\"{{$guid}}\");",
+                      "        return (await send(\"POST\", \"/users\", 201, {",
+                      "            email: `policy-${guid}@example.test`, password: \"Qwert123!\", name",
+                      "        })).json();",
+                      "    }",
+                      "    const agent = await createUser(\"Policy Agent\");",
+                      "    save(\"agentId\", validId(agent));",
+                      "    await send(\"PATCH\", `/users/${agent.id}/set-role/AGENT`, 204);",
+                      "    const agentCheck = (await send(\"GET\", `/users/${agent.id}`, 200)).json();",
+                      "    pm.test(\"Setup: Agent hat Rolle AGENT\", () => pm.expect(agentCheck.role).to.equal(\"AGENT\"));",
+                      "    if (agentCheck.role !== \"AGENT\") throw new Error(\"Agent-Rolle wurde nicht gesetzt.\");",
+                      "    const holder = await createUser(\"Policy Holder\");",
+                      "    save(\"holderId\", validId(holder));",
+                      "    const issued = new Date(Date.now() - 60000);",
+                      "    const expires = new Date(issued.getTime());",
+                      "    expires.setUTCFullYear(expires.getUTCFullYear() + 1);",
+                      "    save(\"policyIssuedAt\", issued.toISOString());",
+                      "    save(\"policyExpiresAt\", expires.toISOString());",
+                      "    if (mode !== \"create\") {",
+                      "        const policy = (await send(\"POST\", \"/policies\", 201, {",
+                      "            type: \"CASCO\", holderId: holder.id, agentId: agent.id, coverage: 2500,",
+                      "            issuedAt: issued.toISOString(), expiresAt: expires.toISOString()",
+                      "        })).json();",
+                      "        save(\"policyId\", validId(policy));",
+                      "    }",
+                      "    if (mode === \"restore\") {",
+                      "        await send(\"DELETE\", `/policies/${pm.variables.get(\"policyId\")}`, 204);",
+                      "        await send(\"GET\", `/policies/${pm.variables.get(\"policyId\")}`, 404);",
+                      "    }",
+                      "    if (mode === \"add-car\") {",
+                      "        const chars = \"ABCDEFGHJKLMNPRSTUVWXYZ0123456789\";",
+                      "        const vin = Array.from({length: 17}, () => chars[Math.floor(Math.random() * chars.length)]).join(\"\");",
+                      "        const car = (await send(\"POST\", \"/cars\", 201, {",
+                      "            brand: \"Audi\", model: \"A4\", year: new Date().getUTCFullYear(), vin, color: \"blue\"",
+                      "        })).json();",
+                      "        save(\"policyCarId\", validId(car));",
+                      "    }",
+                      "    pm.test(\"Setup erfolgreich\", () => pm.expect(true).to.equal(true));",
+                      "} catch (error) {",
+                      "    pm.test(\"Setup erfolgreich\", () => { throw error; });",
+                      "    pm.execution.skipRequest();",
+                      "    throw error;",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "function checkPolicy(data) {",
+                      "    pm.expect(data.id).to.equal(Number(pm.variables.get(\"policyId\")));",
+                      "    pm.expect(data.type).to.equal(\"CASCO\");",
+                      "    pm.expect(data.coverage).to.equal(2500);",
+                      "    pm.expect(data.issuedAt).to.equal(pm.variables.get(\"policyIssuedAt\"));",
+                      "    pm.expect(data.expiresAt).to.equal(pm.variables.get(\"policyExpiresAt\"));",
+                      "    pm.expect(data.cars).to.be.an(\"array\");",
+                      "}",
+                      "pm.test(\"HTTP 201 – CASCO erstellt\", () => pm.response.to.have.status(201));",
+                      "if (pm.response.code === 201) {",
+                      "    const data = pm.response.json();",
+                      "    pm.test(\"Gültige Police-ID\", () => {",
+                      "        pm.expect(Number.isInteger(data.id)).to.equal(true);",
+                      "        pm.expect(data.id).to.be.above(0);",
+                      "    });",
+                      "    if (Number.isInteger(data.id) && data.id > 0) {",
+                      "        pm.collectionVariables.set(\"policyId\", String(data.id));",
+                      "        pm.variables.set(\"policyId\", String(data.id));",
+                      "    }",
+                      "    pm.test(\"CASCO-Daten stimmen\", () => checkPolicy(data));",
+                      "    pm.test(\"Holder und AGENT stimmen\", () => {",
+                      "        pm.expect(data.holder.id).to.equal(Number(pm.variables.get(\"holderId\")));",
+                      "        pm.expect(data.agent.id).to.equal(Number(pm.variables.get(\"agentId\")));",
+                      "        pm.expect(data.agent.role).to.equal(\"AGENT\");",
+                      "    });",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"type\": \"CASCO\",\n  \"holderId\": {{holderId}},\n  \"agentId\": {{agentId}},\n  \"coverage\": 2500,\n  \"issuedAt\": \"{{policyIssuedAt}}\",\n  \"expiresAt\": \"{{policyExpiresAt}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{policyBaseUrl}}/policies",
+                  "host": [
+                    "{{policyBaseUrl}}"
+                  ],
+                  "path": [
+                    "policies"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "02_Policies - get all active (200)",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const baseUrl = pm.variables.replaceIn(\"{{policyBaseUrl}}\").replace(/\\/$/, \"\");",
+                      "const mode = \"all\";",
+                      "const keys = [\"agentId\", \"holderId\", \"policyId\", \"policyCarId\", \"policyIssuedAt\", \"policyExpiresAt\"];",
+                      "for (const key of keys) {",
+                      "    pm.collectionVariables.unset(key);",
+                      "    pm.variables.unset(key);",
+                      "}",
+                      "function save(key, value) {",
+                      "    pm.collectionVariables.set(key, String(value));",
+                      "    pm.variables.set(key, String(value));",
+                      "}",
+                      "try {",
+                      "    const username = pm.variables.get(\"USERNAME_Auth\");",
+                      "    const password = await pm.vault.get(\"PASSWORD_Auth\");",
+                      "    if (!username || !password) throw new Error(\"ADMIN-Zugangsdaten fehlen: USERNAME_Auth und Vault PASSWORD_Auth.\");",
+                      "    const auth = { type: \"basic\", basic: [",
+                      "        { key: \"username\", value: username, type: \"string\" },",
+                      "        { key: \"password\", value: password, type: \"string\" }",
+                      "    ] };",
+                      "    async function send(method, path, expected, body) {",
+                      "        const request = {url: baseUrl + path, method, auth, header: {\"Content-Type\": \"application/json\"}};",
+                      "        if (body !== undefined) request.body = {mode: \"raw\", raw: JSON.stringify(body)};",
+                      "        const response = await pm.sendRequest(request);",
+                      "        pm.test(`Setup: ${method} ${path} → ${expected}`, () => {",
+                      "            pm.expect(response.code, response.text()).to.equal(expected);",
+                      "        });",
+                      "        if (response.code !== expected) throw new Error(`${method} ${path}: HTTP ${response.code} – ${response.text()}`);",
+                      "        return response;",
+                      "    }",
+                      "    function validId(entity) {",
+                      "        if (!Number.isInteger(entity.id) || entity.id <= 0) throw new Error(\"Setup: Ungültige Entity-ID.\");",
+                      "        return entity.id;",
+                      "    }",
+                      "    async function createUser(name) {",
+                      "        const guid = pm.variables.replaceIn(\"{{$guid}}\");",
+                      "        return (await send(\"POST\", \"/users\", 201, {",
+                      "            email: `policy-${guid}@example.test`, password: \"Qwert123!\", name",
+                      "        })).json();",
+                      "    }",
+                      "    const agent = await createUser(\"Policy Agent\");",
+                      "    save(\"agentId\", validId(agent));",
+                      "    await send(\"PATCH\", `/users/${agent.id}/set-role/AGENT`, 204);",
+                      "    const agentCheck = (await send(\"GET\", `/users/${agent.id}`, 200)).json();",
+                      "    pm.test(\"Setup: Agent hat Rolle AGENT\", () => pm.expect(agentCheck.role).to.equal(\"AGENT\"));",
+                      "    if (agentCheck.role !== \"AGENT\") throw new Error(\"Agent-Rolle wurde nicht gesetzt.\");",
+                      "    const holder = await createUser(\"Policy Holder\");",
+                      "    save(\"holderId\", validId(holder));",
+                      "    const issued = new Date(Date.now() - 60000);",
+                      "    const expires = new Date(issued.getTime());",
+                      "    expires.setUTCFullYear(expires.getUTCFullYear() + 1);",
+                      "    save(\"policyIssuedAt\", issued.toISOString());",
+                      "    save(\"policyExpiresAt\", expires.toISOString());",
+                      "    if (mode !== \"create\") {",
+                      "        const policy = (await send(\"POST\", \"/policies\", 201, {",
+                      "            type: \"CASCO\", holderId: holder.id, agentId: agent.id, coverage: 2500,",
+                      "            issuedAt: issued.toISOString(), expiresAt: expires.toISOString()",
+                      "        })).json();",
+                      "        save(\"policyId\", validId(policy));",
+                      "    }",
+                      "    if (mode === \"restore\") {",
+                      "        await send(\"DELETE\", `/policies/${pm.variables.get(\"policyId\")}`, 204);",
+                      "        await send(\"GET\", `/policies/${pm.variables.get(\"policyId\")}`, 404);",
+                      "    }",
+                      "    if (mode === \"add-car\") {",
+                      "        const chars = \"ABCDEFGHJKLMNPRSTUVWXYZ0123456789\";",
+                      "        const vin = Array.from({length: 17}, () => chars[Math.floor(Math.random() * chars.length)]).join(\"\");",
+                      "        const car = (await send(\"POST\", \"/cars\", 201, {",
+                      "            brand: \"Audi\", model: \"A4\", year: new Date().getUTCFullYear(), vin, color: \"blue\"",
+                      "        })).json();",
+                      "        save(\"policyCarId\", validId(car));",
+                      "    }",
+                      "    pm.test(\"Setup erfolgreich\", () => pm.expect(true).to.equal(true));",
+                      "} catch (error) {",
+                      "    pm.test(\"Setup erfolgreich\", () => { throw error; });",
+                      "    pm.execution.skipRequest();",
+                      "    throw error;",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "function checkPolicy(data) {",
+                      "    pm.expect(data.id).to.equal(Number(pm.variables.get(\"policyId\")));",
+                      "    pm.expect(data.type).to.equal(\"CASCO\");",
+                      "    pm.expect(data.coverage).to.equal(2500);",
+                      "    pm.expect(data.issuedAt).to.equal(pm.variables.get(\"policyIssuedAt\"));",
+                      "    pm.expect(data.expiresAt).to.equal(pm.variables.get(\"policyExpiresAt\"));",
+                      "    pm.expect(data.cars).to.be.an(\"array\");",
+                      "}",
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                      "if (pm.response.code === 200) {",
+                      "    pm.test(\"Eigene aktive Police ist in der Liste\", () => {",
+                      "        const data = pm.response.json();",
+                      "        pm.expect(data).to.be.an(\"array\");",
+                      "        const own = data.find(p => p.id === Number(pm.variables.get(\"policyId\")));",
+                      "        pm.expect(own, \"Eigene Police fehlt\").to.exist;",
+                      "        checkPolicy(own);",
+                      "    });",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{policyBaseUrl}}/policies",
+                  "host": [
+                    "{{policyBaseUrl}}"
+                  ],
+                  "path": [
+                    "policies"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "03_Policies - get by id (200)",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const baseUrl = pm.variables.replaceIn(\"{{policyBaseUrl}}\").replace(/\\/$/, \"\");",
+                      "const mode = \"get\";",
+                      "const keys = [\"agentId\", \"holderId\", \"policyId\", \"policyCarId\", \"policyIssuedAt\", \"policyExpiresAt\"];",
+                      "for (const key of keys) {",
+                      "    pm.collectionVariables.unset(key);",
+                      "    pm.variables.unset(key);",
+                      "}",
+                      "function save(key, value) {",
+                      "    pm.collectionVariables.set(key, String(value));",
+                      "    pm.variables.set(key, String(value));",
+                      "}",
+                      "try {",
+                      "    const username = pm.variables.get(\"USERNAME_Auth\");",
+                      "    const password = await pm.vault.get(\"PASSWORD_Auth\");",
+                      "    if (!username || !password) throw new Error(\"ADMIN-Zugangsdaten fehlen: USERNAME_Auth und Vault PASSWORD_Auth.\");",
+                      "    const auth = { type: \"basic\", basic: [",
+                      "        { key: \"username\", value: username, type: \"string\" },",
+                      "        { key: \"password\", value: password, type: \"string\" }",
+                      "    ] };",
+                      "    async function send(method, path, expected, body) {",
+                      "        const request = {url: baseUrl + path, method, auth, header: {\"Content-Type\": \"application/json\"}};",
+                      "        if (body !== undefined) request.body = {mode: \"raw\", raw: JSON.stringify(body)};",
+                      "        const response = await pm.sendRequest(request);",
+                      "        pm.test(`Setup: ${method} ${path} → ${expected}`, () => {",
+                      "            pm.expect(response.code, response.text()).to.equal(expected);",
+                      "        });",
+                      "        if (response.code !== expected) throw new Error(`${method} ${path}: HTTP ${response.code} – ${response.text()}`);",
+                      "        return response;",
+                      "    }",
+                      "    function validId(entity) {",
+                      "        if (!Number.isInteger(entity.id) || entity.id <= 0) throw new Error(\"Setup: Ungültige Entity-ID.\");",
+                      "        return entity.id;",
+                      "    }",
+                      "    async function createUser(name) {",
+                      "        const guid = pm.variables.replaceIn(\"{{$guid}}\");",
+                      "        return (await send(\"POST\", \"/users\", 201, {",
+                      "            email: `policy-${guid}@example.test`, password: \"Qwert123!\", name",
+                      "        })).json();",
+                      "    }",
+                      "    const agent = await createUser(\"Policy Agent\");",
+                      "    save(\"agentId\", validId(agent));",
+                      "    await send(\"PATCH\", `/users/${agent.id}/set-role/AGENT`, 204);",
+                      "    const agentCheck = (await send(\"GET\", `/users/${agent.id}`, 200)).json();",
+                      "    pm.test(\"Setup: Agent hat Rolle AGENT\", () => pm.expect(agentCheck.role).to.equal(\"AGENT\"));",
+                      "    if (agentCheck.role !== \"AGENT\") throw new Error(\"Agent-Rolle wurde nicht gesetzt.\");",
+                      "    const holder = await createUser(\"Policy Holder\");",
+                      "    save(\"holderId\", validId(holder));",
+                      "    const issued = new Date(Date.now() - 60000);",
+                      "    const expires = new Date(issued.getTime());",
+                      "    expires.setUTCFullYear(expires.getUTCFullYear() + 1);",
+                      "    save(\"policyIssuedAt\", issued.toISOString());",
+                      "    save(\"policyExpiresAt\", expires.toISOString());",
+                      "    if (mode !== \"create\") {",
+                      "        const policy = (await send(\"POST\", \"/policies\", 201, {",
+                      "            type: \"CASCO\", holderId: holder.id, agentId: agent.id, coverage: 2500,",
+                      "            issuedAt: issued.toISOString(), expiresAt: expires.toISOString()",
+                      "        })).json();",
+                      "        save(\"policyId\", validId(policy));",
+                      "    }",
+                      "    if (mode === \"restore\") {",
+                      "        await send(\"DELETE\", `/policies/${pm.variables.get(\"policyId\")}`, 204);",
+                      "        await send(\"GET\", `/policies/${pm.variables.get(\"policyId\")}`, 404);",
+                      "    }",
+                      "    if (mode === \"add-car\") {",
+                      "        const chars = \"ABCDEFGHJKLMNPRSTUVWXYZ0123456789\";",
+                      "        const vin = Array.from({length: 17}, () => chars[Math.floor(Math.random() * chars.length)]).join(\"\");",
+                      "        const car = (await send(\"POST\", \"/cars\", 201, {",
+                      "            brand: \"Audi\", model: \"A4\", year: new Date().getUTCFullYear(), vin, color: \"blue\"",
+                      "        })).json();",
+                      "        save(\"policyCarId\", validId(car));",
+                      "    }",
+                      "    pm.test(\"Setup erfolgreich\", () => pm.expect(true).to.equal(true));",
+                      "} catch (error) {",
+                      "    pm.test(\"Setup erfolgreich\", () => { throw error; });",
+                      "    pm.execution.skipRequest();",
+                      "    throw error;",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "function checkPolicy(data) {",
+                      "    pm.expect(data.id).to.equal(Number(pm.variables.get(\"policyId\")));",
+                      "    pm.expect(data.type).to.equal(\"CASCO\");",
+                      "    pm.expect(data.coverage).to.equal(2500);",
+                      "    pm.expect(data.issuedAt).to.equal(pm.variables.get(\"policyIssuedAt\"));",
+                      "    pm.expect(data.expiresAt).to.equal(pm.variables.get(\"policyExpiresAt\"));",
+                      "    pm.expect(data.cars).to.be.an(\"array\");",
+                      "}",
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                      "if (pm.response.code === 200) pm.test(\"Eigene CASCO-Police\", () => checkPolicy(pm.response.json()));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{policyBaseUrl}}/policies/{{policyId}}",
+                  "host": [
+                    "{{policyBaseUrl}}"
+                  ],
+                  "path": [
+                    "policies",
+                    "{{policyId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "04_Policies - soft delete (204)",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const baseUrl = pm.variables.replaceIn(\"{{policyBaseUrl}}\").replace(/\\/$/, \"\");",
+                      "const mode = \"delete\";",
+                      "const keys = [\"agentId\", \"holderId\", \"policyId\", \"policyCarId\", \"policyIssuedAt\", \"policyExpiresAt\"];",
+                      "for (const key of keys) {",
+                      "    pm.collectionVariables.unset(key);",
+                      "    pm.variables.unset(key);",
+                      "}",
+                      "function save(key, value) {",
+                      "    pm.collectionVariables.set(key, String(value));",
+                      "    pm.variables.set(key, String(value));",
+                      "}",
+                      "try {",
+                      "    const username = pm.variables.get(\"USERNAME_Auth\");",
+                      "    const password = await pm.vault.get(\"PASSWORD_Auth\");",
+                      "    if (!username || !password) throw new Error(\"ADMIN-Zugangsdaten fehlen: USERNAME_Auth und Vault PASSWORD_Auth.\");",
+                      "    const auth = { type: \"basic\", basic: [",
+                      "        { key: \"username\", value: username, type: \"string\" },",
+                      "        { key: \"password\", value: password, type: \"string\" }",
+                      "    ] };",
+                      "    async function send(method, path, expected, body) {",
+                      "        const request = {url: baseUrl + path, method, auth, header: {\"Content-Type\": \"application/json\"}};",
+                      "        if (body !== undefined) request.body = {mode: \"raw\", raw: JSON.stringify(body)};",
+                      "        const response = await pm.sendRequest(request);",
+                      "        pm.test(`Setup: ${method} ${path} → ${expected}`, () => {",
+                      "            pm.expect(response.code, response.text()).to.equal(expected);",
+                      "        });",
+                      "        if (response.code !== expected) throw new Error(`${method} ${path}: HTTP ${response.code} – ${response.text()}`);",
+                      "        return response;",
+                      "    }",
+                      "    function validId(entity) {",
+                      "        if (!Number.isInteger(entity.id) || entity.id <= 0) throw new Error(\"Setup: Ungültige Entity-ID.\");",
+                      "        return entity.id;",
+                      "    }",
+                      "    async function createUser(name) {",
+                      "        const guid = pm.variables.replaceIn(\"{{$guid}}\");",
+                      "        return (await send(\"POST\", \"/users\", 201, {",
+                      "            email: `policy-${guid}@example.test`, password: \"Qwert123!\", name",
+                      "        })).json();",
+                      "    }",
+                      "    const agent = await createUser(\"Policy Agent\");",
+                      "    save(\"agentId\", validId(agent));",
+                      "    await send(\"PATCH\", `/users/${agent.id}/set-role/AGENT`, 204);",
+                      "    const agentCheck = (await send(\"GET\", `/users/${agent.id}`, 200)).json();",
+                      "    pm.test(\"Setup: Agent hat Rolle AGENT\", () => pm.expect(agentCheck.role).to.equal(\"AGENT\"));",
+                      "    if (agentCheck.role !== \"AGENT\") throw new Error(\"Agent-Rolle wurde nicht gesetzt.\");",
+                      "    const holder = await createUser(\"Policy Holder\");",
+                      "    save(\"holderId\", validId(holder));",
+                      "    const issued = new Date(Date.now() - 60000);",
+                      "    const expires = new Date(issued.getTime());",
+                      "    expires.setUTCFullYear(expires.getUTCFullYear() + 1);",
+                      "    save(\"policyIssuedAt\", issued.toISOString());",
+                      "    save(\"policyExpiresAt\", expires.toISOString());",
+                      "    if (mode !== \"create\") {",
+                      "        const policy = (await send(\"POST\", \"/policies\", 201, {",
+                      "            type: \"CASCO\", holderId: holder.id, agentId: agent.id, coverage: 2500,",
+                      "            issuedAt: issued.toISOString(), expiresAt: expires.toISOString()",
+                      "        })).json();",
+                      "        save(\"policyId\", validId(policy));",
+                      "    }",
+                      "    if (mode === \"restore\") {",
+                      "        await send(\"DELETE\", `/policies/${pm.variables.get(\"policyId\")}`, 204);",
+                      "        await send(\"GET\", `/policies/${pm.variables.get(\"policyId\")}`, 404);",
+                      "    }",
+                      "    if (mode === \"add-car\") {",
+                      "        const chars = \"ABCDEFGHJKLMNPRSTUVWXYZ0123456789\";",
+                      "        const vin = Array.from({length: 17}, () => chars[Math.floor(Math.random() * chars.length)]).join(\"\");",
+                      "        const car = (await send(\"POST\", \"/cars\", 201, {",
+                      "            brand: \"Audi\", model: \"A4\", year: new Date().getUTCFullYear(), vin, color: \"blue\"",
+                      "        })).json();",
+                      "        save(\"policyCarId\", validId(car));",
+                      "    }",
+                      "    pm.test(\"Setup erfolgreich\", () => pm.expect(true).to.equal(true));",
+                      "} catch (error) {",
+                      "    pm.test(\"Setup erfolgreich\", () => { throw error; });",
+                      "    pm.execution.skipRequest();",
+                      "    throw error;",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+                      "pm.test(\"Leerer Response-Body\", () => pm.expect(pm.response.text()).to.equal(\"\"));",
+                      "if (pm.response.code === 204) {",
+                      "    const response = await pm.sendRequest({",
+                      "        url: pm.variables.replaceIn(\"{{policyBaseUrl}}/policies/{{policyId}}\"), method: \"GET\",",
+                      "        auth: {type: \"basic\", basic: [",
+                      "            {key: \"username\", value: pm.variables.get(\"USERNAME_Auth\"), type: \"string\"},",
+                      "            {key: \"password\", value: await pm.vault.get(\"PASSWORD_Auth\"), type: \"string\"}",
+                      "        ]}",
+                      "    });",
+                      "    pm.test(\"Gelöschte Police liefert 404\", () => {",
+                      "        pm.expect(response.code, response.text()).to.equal(404);",
+                      "        ",
+                      "    });",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{policyBaseUrl}}/policies/{{policyId}}",
+                  "host": [
+                    "{{policyBaseUrl}}"
+                  ],
+                  "path": [
+                    "policies",
+                    "{{policyId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "05_Policies - restore (204)",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const baseUrl = pm.variables.replaceIn(\"{{policyBaseUrl}}\").replace(/\\/$/, \"\");",
+                      "const mode = \"restore\";",
+                      "const keys = [\"agentId\", \"holderId\", \"policyId\", \"policyCarId\", \"policyIssuedAt\", \"policyExpiresAt\"];",
+                      "for (const key of keys) {",
+                      "    pm.collectionVariables.unset(key);",
+                      "    pm.variables.unset(key);",
+                      "}",
+                      "function save(key, value) {",
+                      "    pm.collectionVariables.set(key, String(value));",
+                      "    pm.variables.set(key, String(value));",
+                      "}",
+                      "try {",
+                      "    const username = pm.variables.get(\"USERNAME_Auth\");",
+                      "    const password = await pm.vault.get(\"PASSWORD_Auth\");",
+                      "    if (!username || !password) throw new Error(\"ADMIN-Zugangsdaten fehlen: USERNAME_Auth und Vault PASSWORD_Auth.\");",
+                      "    const auth = { type: \"basic\", basic: [",
+                      "        { key: \"username\", value: username, type: \"string\" },",
+                      "        { key: \"password\", value: password, type: \"string\" }",
+                      "    ] };",
+                      "    async function send(method, path, expected, body) {",
+                      "        const request = {url: baseUrl + path, method, auth, header: {\"Content-Type\": \"application/json\"}};",
+                      "        if (body !== undefined) request.body = {mode: \"raw\", raw: JSON.stringify(body)};",
+                      "        const response = await pm.sendRequest(request);",
+                      "        pm.test(`Setup: ${method} ${path} → ${expected}`, () => {",
+                      "            pm.expect(response.code, response.text()).to.equal(expected);",
+                      "        });",
+                      "        if (response.code !== expected) throw new Error(`${method} ${path}: HTTP ${response.code} – ${response.text()}`);",
+                      "        return response;",
+                      "    }",
+                      "    function validId(entity) {",
+                      "        if (!Number.isInteger(entity.id) || entity.id <= 0) throw new Error(\"Setup: Ungültige Entity-ID.\");",
+                      "        return entity.id;",
+                      "    }",
+                      "    async function createUser(name) {",
+                      "        const guid = pm.variables.replaceIn(\"{{$guid}}\");",
+                      "        return (await send(\"POST\", \"/users\", 201, {",
+                      "            email: `policy-${guid}@example.test`, password: \"Qwert123!\", name",
+                      "        })).json();",
+                      "    }",
+                      "    const agent = await createUser(\"Policy Agent\");",
+                      "    save(\"agentId\", validId(agent));",
+                      "    await send(\"PATCH\", `/users/${agent.id}/set-role/AGENT`, 204);",
+                      "    const agentCheck = (await send(\"GET\", `/users/${agent.id}`, 200)).json();",
+                      "    pm.test(\"Setup: Agent hat Rolle AGENT\", () => pm.expect(agentCheck.role).to.equal(\"AGENT\"));",
+                      "    if (agentCheck.role !== \"AGENT\") throw new Error(\"Agent-Rolle wurde nicht gesetzt.\");",
+                      "    const holder = await createUser(\"Policy Holder\");",
+                      "    save(\"holderId\", validId(holder));",
+                      "    const issued = new Date(Date.now() - 60000);",
+                      "    const expires = new Date(issued.getTime());",
+                      "    expires.setUTCFullYear(expires.getUTCFullYear() + 1);",
+                      "    save(\"policyIssuedAt\", issued.toISOString());",
+                      "    save(\"policyExpiresAt\", expires.toISOString());",
+                      "    if (mode !== \"create\") {",
+                      "        const policy = (await send(\"POST\", \"/policies\", 201, {",
+                      "            type: \"CASCO\", holderId: holder.id, agentId: agent.id, coverage: 2500,",
+                      "            issuedAt: issued.toISOString(), expiresAt: expires.toISOString()",
+                      "        })).json();",
+                      "        save(\"policyId\", validId(policy));",
+                      "    }",
+                      "    if (mode === \"restore\") {",
+                      "        await send(\"DELETE\", `/policies/${pm.variables.get(\"policyId\")}`, 204);",
+                      "        await send(\"GET\", `/policies/${pm.variables.get(\"policyId\")}`, 404);",
+                      "    }",
+                      "    if (mode === \"add-car\") {",
+                      "        const chars = \"ABCDEFGHJKLMNPRSTUVWXYZ0123456789\";",
+                      "        const vin = Array.from({length: 17}, () => chars[Math.floor(Math.random() * chars.length)]).join(\"\");",
+                      "        const car = (await send(\"POST\", \"/cars\", 201, {",
+                      "            brand: \"Audi\", model: \"A4\", year: new Date().getUTCFullYear(), vin, color: \"blue\"",
+                      "        })).json();",
+                      "        save(\"policyCarId\", validId(car));",
+                      "    }",
+                      "    pm.test(\"Setup erfolgreich\", () => pm.expect(true).to.equal(true));",
+                      "} catch (error) {",
+                      "    pm.test(\"Setup erfolgreich\", () => { throw error; });",
+                      "    pm.execution.skipRequest();",
+                      "    throw error;",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "function checkPolicy(data) {",
+                      "    pm.expect(data.id).to.equal(Number(pm.variables.get(\"policyId\")));",
+                      "    pm.expect(data.type).to.equal(\"CASCO\");",
+                      "    pm.expect(data.coverage).to.equal(2500);",
+                      "    pm.expect(data.issuedAt).to.equal(pm.variables.get(\"policyIssuedAt\"));",
+                      "    pm.expect(data.expiresAt).to.equal(pm.variables.get(\"policyExpiresAt\"));",
+                      "    pm.expect(data.cars).to.be.an(\"array\");",
+                      "}",
+                      "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+                      "pm.test(\"Leerer Response-Body\", () => pm.expect(pm.response.text()).to.equal(\"\"));",
+                      "if (pm.response.code === 204) {",
+                      "    const response = await pm.sendRequest({",
+                      "        url: pm.variables.replaceIn(\"{{policyBaseUrl}}/policies/{{policyId}}\"), method: \"GET\",",
+                      "        auth: {type: \"basic\", basic: [",
+                      "            {key: \"username\", value: pm.variables.get(\"USERNAME_Auth\"), type: \"string\"},",
+                      "            {key: \"password\", value: await pm.vault.get(\"PASSWORD_Auth\"), type: \"string\"}",
+                      "        ]}",
+                      "    });",
+                      "    pm.test(\"Wiederhergestellte Police ist abrufbar\", () => {",
+                      "        pm.expect(response.code, response.text()).to.equal(200);",
+                      "        checkPolicy(response.json());",
+                      "    });",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{policyBaseUrl}}/policies/{{policyId}}/restore",
+                  "host": [
+                    "{{policyBaseUrl}}"
+                  ],
+                  "path": [
+                    "policies",
+                    "{{policyId}}",
+                    "restore"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "BUG_06_Policies - add car (204)",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const baseUrl = pm.variables.replaceIn(\"{{policyBaseUrl}}\").replace(/\\/$/, \"\");\nconst mode = \"add-car\";\nconst keys = [\"agentId\", \"holderId\", \"policyId\", \"policyCarId\", \"policyIssuedAt\", \"policyExpiresAt\"];\nfor (const key of keys) {\n    pm.collectionVariables.unset(key);\n    pm.variables.unset(key);\n}\nfunction save(key, value) {\n    pm.collectionVariables.set(key, String(value));\n    pm.variables.set(key, String(value));\n}\ntry {\n    const username = pm.variables.get(\"USERNAME_Auth\");\n    const password = await pm.vault.get(\"PASSWORD_Auth\");\n    if (!username || !password) throw new Error(\"ADMIN-Zugangsdaten fehlen: USERNAME_Auth und Vault PASSWORD_Auth.\");\n    const auth = { type: \"basic\", basic: [\n        { key: \"username\", value: username, type: \"string\" },\n        { key: \"password\", value: password, type: \"string\" }\n    ] };\n    async function send(method, path, expected, body) {\n        const request = {url: baseUrl + path, method, auth, header: {\"Content-Type\": \"application/json\"}};\n        if (body !== undefined) request.body = {mode: \"raw\", raw: JSON.stringify(body)};\n        const response = await pm.sendRequest(request);\n        pm.test(`Setup: ${method} ${path} → ${expected}`, () => {\n            pm.expect(response.code, response.text()).to.equal(expected);\n        });\n        if (response.code !== expected) throw new Error(`${method} ${path}: HTTP ${response.code} – ${response.text()}`);\n        return response;\n    }\n    function validId(entity) {\n        if (!Number.isInteger(entity.id) || entity.id <= 0) throw new Error(\"Setup: Ungültige Entity-ID.\");\n        return entity.id;\n    }\n    async function createUser(name) {\n        const guid = pm.variables.replaceIn(\"{{$guid}}\");\n        return (await send(\"POST\", \"/users\", 201, {\n            email: `policy-${guid}@example.test`, password: \"Qwert123!\", name\n        })).json();\n    }\n    const agent = await createUser(\"Policy Agent\");\n    save(\"agentId\", validId(agent));\n    await send(\"PATCH\", `/users/${agent.id}/set-role/AGENT`, 204);\n    const agentCheck = (await send(\"GET\", `/users/${agent.id}`, 200)).json();\n    pm.test(\"Setup: Agent hat Rolle AGENT\", () => pm.expect(agentCheck.role).to.equal(\"AGENT\"));\n    if (agentCheck.role !== \"AGENT\") throw new Error(\"Agent-Rolle wurde nicht gesetzt.\");\n    const holder = await createUser(\"Policy Holder\");\n    save(\"holderId\", validId(holder));\n    const issued = new Date(Date.now() - 60000);\n    const expires = new Date(issued.getTime());\n    expires.setUTCFullYear(expires.getUTCFullYear() + 1);\n    save(\"policyIssuedAt\", issued.toISOString());\n    save(\"policyExpiresAt\", expires.toISOString());\n    if (mode !== \"create\") {\n        const policy = (await send(\"POST\", \"/policies\", 201, {\n            type: \"CASCO\", holderId: holder.id, agentId: agent.id, coverage: 2500,\n            issuedAt: issued.toISOString(), expiresAt: expires.toISOString()\n        })).json();\n        save(\"policyId\", validId(policy));\n    }\n    if (mode === \"restore\") {\n        await send(\"DELETE\", `/policies/${pm.variables.get(\"policyId\")}`, 204);\n        await send(\"GET\", `/policies/${pm.variables.get(\"policyId\")}`, 404);\n    }\n    if (mode === \"add-car\") {\n        const chars = \"ABCDEFGHJKLMNPRSTUVWXYZ0123456789\";\n        const vin = Array.from({length: 17}, () => chars[Math.floor(Math.random() * chars.length)]).join(\"\");\n        const car = (await send(\"POST\", \"/cars\", 201, {\n            brand: \"Audi\", model: \"Avant\", year: new Date().getUTCFullYear(), vin, color: \"blue\"\n        })).json();\n        const carId = validId(car);\n        save(\"policyCarId\", carId);\n        const policyId = Number(pm.variables.get(\"policyId\"));\n        if (!Number.isInteger(policyId) || policyId <= 0) {\n            throw new Error(\"Setup: Gültige policyId fehlt.\");\n        }\n        // Die fertige URL direkt setzen, nachdem beide Entities existieren.\n        pm.request.url.update(`${baseUrl}/policies/${policyId}/add-car/${carId}`);\n        pm.test(\"Setup: policyCarId gesetzt\", () => {\n            pm.expect(Number(pm.collectionVariables.get(\"policyCarId\"))).to.equal(carId);\n            pm.expect(Number(pm.variables.get(\"policyCarId\"))).to.equal(carId);\n        });\n    }\n    pm.test(\"Setup erfolgreich\", () => pm.expect(true).to.equal(true));\n} catch (error) {\n    pm.test(\"Setup erfolgreich\", () => { throw error; });\n    pm.execution.skipRequest();\n    throw error;\n}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "function checkPolicy(data) {\n    pm.expect(data.id).to.equal(Number(pm.variables.get(\"policyId\")));\n    pm.expect(data.type).to.equal(\"CASCO\");\n    pm.expect(data.coverage).to.equal(2500);\n    pm.expect(data.issuedAt).to.equal(pm.variables.get(\"policyIssuedAt\"));\n    pm.expect(data.expiresAt).to.equal(pm.variables.get(\"policyExpiresAt\"));\n    pm.expect(data.cars).to.be.an(\"array\");\n}\npm.test(\"HTTP 204\", () => pm.response.to.have.status(204));\npm.test(\"Leerer Response-Body\", () => pm.expect(pm.response.text()).to.equal(\"\"));\nif (pm.response.code === 204) {\n    const response = await pm.sendRequest({\n        url: pm.variables.replaceIn(\"{{policyBaseUrl}}/policies/{{policyId}}\"), method: \"GET\",\n        auth: {type: \"basic\", basic: [\n            {key: \"username\", value: pm.variables.get(\"USERNAME_Auth\"), type: \"string\"},\n            {key: \"password\", value: await pm.vault.get(\"PASSWORD_Auth\"), type: \"string\"}\n        ]}\n    });\n    pm.test(\"Auto wurde genau einmal hinzugefügt\", () => {\n        pm.expect(response.code, response.text()).to.equal(200);\n        const data = response.json(); checkPolicy(data); pm.expect(data.cars.filter(c => c.id === Number(pm.variables.get(\"policyCarId\"))).length).to.equal(1);\n    });\n}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{policyBaseUrl}}/policies/{{policyId}}/add-car/{{policyCarId}}",
+                  "host": [
+                    "{{policyBaseUrl}}"
+                  ],
+                  "path": [
+                    "policies",
+                    "{{policyId}}",
+                    "add-car",
+                    "{{policyCarId}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{USERNAME_Auth}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{vault:PASSWORD_Auth}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "policyId",
+      "value": ""
+    },
+    {
+      "key": "USERNAME_Auth",
+      "value": ""
+    },
+    {
+      "key": "PASSWORD_Auth",
+      "value": ""
+    },
+    {
+      "key": "id",
+      "value": ""
+    },
+    {
+      "key": "carId",
+      "value": ""
+    },
+    {
+      "key": "newOwnerId",
+      "value": ""
+    },
+    {
+      "key": "policyBaseUrl",
+      "value": ""
+    },
+    {
+      "key": "agentId",
+      "value": ""
+    },
+    {
+      "key": "holderId",
+      "value": ""
+    },
+    {
+      "key": "policyIssuedAt",
+      "value": ""
+    },
+    {
+      "key": "policyExpiresAt",
+      "value": ""
+    },
+    {
+      "key": "policyCarId",
+      "value": ""
+    }
+  ]
+}
