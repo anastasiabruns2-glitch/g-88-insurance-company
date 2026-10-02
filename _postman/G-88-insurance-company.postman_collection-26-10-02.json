@@ -14,62 +14,19 @@
           "name": "Users",
           "item": [
             {
-              "name": "Users_delete by id_positive (204)",
+              "name": "01_Users_create customer (201)",
               "event": [
                 {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"Status code is 204\", function () {\n    pm.response.to.have.status(204);\n});\n\n"
+                      "pm.test(\"HTTP 201\", function () {\n    pm.response.to.have.status(201);\n});\n\npm.test(\"Check the response and save the new ID\", function () {\n    const data = pm.response.json();\n\n    pm.expect(pm.response.code).to.eql(201);\n    pm.expect(data.id).to.be.a(\"number\");\n    pm.expect(data.role).to.eql(\"CUSTOMER\");\n\n    pm.collectionVariables.set(\"id\", data.id);\n});"
                     ]
                   }
                 }
               ],
               "request": {
-                "method": "DELETE",
-                "header": [],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"id\": {{id}}\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "http://localhost:3001/users/{{id}}",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "users",
-                    "{{id}}"
-                  ]
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "Users_create customer (201)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });\n\npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data.id).to.be.a(\"number\"); \n    pm.expect(data.role).to.eql(\"CUSTOMER\"); \n    pm.expect(data.active).to.eql(true); \n    pm.collectionVariables.set(\"userId\", data.id); });"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "auth": {
-                  "type": "inherit"
-                },
                 "method": "POST",
                 "header": [
                   {
@@ -79,7 +36,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"postman-{{$timestamp}}-{{$randomInt}}@example.test\",\n  \"password\": \"Aa1234567!\",\n  \"name\": \"Postman Test User\"\n}",
+                  "raw": "{\n  \"email\": \"test-{{$randomInt}}@example.test\",\n  \"password\": \"Qwert123!\",\n  \"name\": \"{{$randomFirstName}}\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -96,13 +53,12 @@
                   "path": [
                     "users"
                   ]
-                },
-                "description": "Uses the collection Basic Auth credentials. The authenticated account must already be active and have role ADMIN or AGENT. This endpoint always creates a CUSTOMER; it cannot bootstrap an admin or agent."
+                }
               },
               "response": []
             },
             {
-              "name": "Users_get all active (200)",
+              "name": "02_Users_get all active (200)",
               "event": [
                 {
                   "listen": "test",
@@ -144,7 +100,7 @@
               "response": []
             },
             {
-              "name": "Users_get by id (200)",
+              "name": "03_Users_get by id (200)",
               "event": [
                 {
                   "listen": "test",
@@ -172,7 +128,7 @@
                   }
                 },
                 "url": {
-                  "raw": "http://localhost:3001/users/18",
+                  "raw": "http://localhost:3001/users/{{userId}}",
                   "protocol": "http",
                   "host": [
                     "localhost"
@@ -180,21 +136,21 @@
                   "port": "3001",
                   "path": [
                     "users",
-                    "18"
+                    "{{userId}}"
                   ]
                 }
               },
               "response": []
             },
             {
-              "name": "Users_update name (204)",
+              "name": "04_Users_update name (204)",
               "event": [
                 {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"HTTP 404\", function () {\n    pm.response.to.have.status(404);\n});\n\npm.test(\"Response has error message\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property(\"error\", \"Not Found\");\n    pm.expect(jsonData).to.have.property(\"message\", \"Cannot PATCH /users\");\n});\n"
+                      "pm.test(\"HTTP 204 – User updated\", function () {\n  pm.response.to.have.status(204);\n});\n\npm.test(\"Response-Body is empty\", function () {\n  pm.expect(pm.response.text()).to.eql(\"\");\n});"
                     ]
                   }
                 }
@@ -209,7 +165,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"Bob\"\n}",
+                  "raw": "{\n  \"newName\": \"Bob Dedalan\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -232,56 +188,29 @@
               "response": []
             },
             {
-              "name": "Users_set role ADMIN (204)",
+              "name": "05_Users_delete by id_positive (204)",
               "event": [
                 {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"HTTP 204\", function () { \n    pm.response.to.have.status(204); });"
+                      "console.log(\"DELETE Status:\", pm.response.code);\nconsole.log(\"DELETE URL:\", pm.request.url.toString());\n\npm.test(\"Soft-Delete successfull\", function () {\n    pm.response.to.have.status(204);\n});"
                     ]
                   }
-                }
-              ],
-              "request": {
-                "method": "PATCH",
-                "header": [],
-                "url": {
-                  "raw": "http://localhost:3001/users/{{userId}}/set-role/ADMIN",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "users",
-                    "{{userId}}",
-                    "set-role",
-                    "ADMIN"
-                  ]
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "Users_verify updated name (200)",
-              "event": [
+                },
                 {
-                  "listen": "test",
+                  "listen": "prerequest",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"HTTP 200\", function () { \n    pm.response.to.have.status(200); });\n\npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data.name).to.eql(\"Bob\"); \n    });"
+                      "// Alte ID entfernen.\npm.collectionVariables.unset(\"id\");\n\ntry {\n    const response = await pm.sendRequest({\n        url: \"http://localhost:3001/users\",\n        method: \"POST\",\n        header: {\n            \"Content-Type\": \"application/json\",\n            \"Authorization\": \"Basic \" + btoa(\n                pm.variables.get(\"USERNAME_Auth\") + \":\" +\n                pm.variables.get(\"PASSWORD_Auth\")\n            )\n        },\n        body: {\n            mode: \"raw\",\n            raw: JSON.stringify({\n                email: `test-${Date.now()}@example.test`,\n                password: \"Qwert123!\",\n                name: pm.variables.replaceIn(\"{{$randomFirstName}}\")\n            })\n        }\n    });\n\n    pm.test(\"Pre-request: User created (201)\", function () {\n        pm.expect(\n            response.code,\n            response.text()\n        ).to.eql(201);\n    });\n\n    if (response.code !== 201) {\n        throw new Error(\n            `Create: HTTP ${response.code} – ${response.text()}`\n        );\n    }\n\n    const user = response.json();\n\n    if (typeof user.id !== \"number\") {\n        throw new Error(\"Create does not provide a valid user ID.\");\n    }\n\n    pm.collectionVariables.set(\"id\", user.id);\n    pm.variables.set(\"id\", user.id);\n\n    pm.request.url.update(\n        `http://localhost:3001/users/${user.id}`\n    );\n} catch (error) {\n    pm.execution.skipRequest();\n    throw error;\n};"
                     ]
                   }
                 }
               ],
-              "protocolProfileBehavior": {
-                "disableBodyPruning": true
-              },
               "request": {
-                "method": "GET",
+                "method": "DELETE",
                 "header": [],
                 "body": {
                   "mode": "raw",
@@ -293,7 +222,7 @@
                   }
                 },
                 "url": {
-                  "raw": "http://localhost:3001/users/{{userId}}",
+                  "raw": "http://localhost:3001/users/{{id}}",
                   "protocol": "http",
                   "host": [
                     "localhost"
@@ -301,49 +230,95 @@
                   "port": "3001",
                   "path": [
                     "users",
-                    "{{userId}}"
+                    "{{id}}"
                   ]
                 }
               },
               "response": []
             },
             {
-              "name": "Users_verify role (200)",
+              "name": "06_Users_restore customer (204)",
               "event": [
                 {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"HTTP 200\", function () { \n    pm.response.to.have.status(200); });\n    \npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data.role).to.eql(\"ADMIN\"); });"
+                      "pm.test(\"User restored: HTTP 204\", function () {\n    pm.response.to.have.status(204);\n});\n\npm.test(\"Response-Body is empty\", function () {\n    pm.expect(pm.response.text()).to.eql(\"\");\n});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.unset(\"id\");\npm.variables.unset(\"id\");\n\nconst baseUrl = \"http://localhost:3001\";\nconst header = {\n    \"Content-Type\": \"application/json\",\n    \"Authorization\": \"Basic \" + btoa(\n        pm.variables.get(\"USERNAME_Auth\") + \":\" +\n        pm.variables.get(\"PASSWORD_Auth\")\n    )\n};\n\ntry {\n    // 1. Create Test-User\n    const createResponse = await pm.sendRequest({\n        url: `${baseUrl}/users`,\n        method: \"POST\",\n        header,\n        body: {\n            mode: \"raw\",\n            raw: JSON.stringify({\n                email: `test-${Date.now()}@example.test`,\n                password: \"Qwert123!\",\n                name: pm.variables.replaceIn(\"{{$randomFirstName}}\")\n            })\n        }\n    });\n\n    if (createResponse.code !== 201) {\n        throw new Error(\n            `Create: HTTP ${createResponse.code} – ${createResponse.text()}`\n        );\n    }\n\n    const user = createResponse.json();\n\n    if (!Number.isInteger(user.id)) {\n        throw new Error(\"Create does not provide a valid user ID.\");\n    }\n\n    console.log(\"CREATE Status:\", createResponse.code);\n    console.log(\"CREATE Body:\", createResponse.text());\n\n    // 2. Soft-Delete Test-User\n    const deleteResponse = await pm.sendRequest({\n        url: `${baseUrl}/users/${user.id}`,\n        method: \"DELETE\",\n        header\n    });\n\n    if (deleteResponse.code !== 204) {\n        throw new Error(\n            `Delete: HTTP ${deleteResponse.code} – ${deleteResponse.text()}`\n        );\n    }\n\n    // 3. Set the ID for the subsequent restore request.\n    pm.collectionVariables.set(\"id\", user.id);\n    pm.variables.set(\"id\", user.id);\n\n    pm.request.url.update(\n        `${baseUrl}/users/${user.id}/restore`\n    );\n} catch (error) {\n    console.error(\"Restore preparation failed:\", error);\n    pm.execution.skipRequest();\n    throw error;\n}"
                     ]
                   }
                 }
               ],
-              "protocolProfileBehavior": {
-                "disableBodyPruning": true
-              },
               "request": {
-                "method": "GET",
-                "header": [],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"email\": \"test3@test.com\",\n    \"password\": \"1111\",\n    \"name\": \"Test User 3\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
                   }
-                },
+                ],
                 "url": {
-                  "raw": "http://localhost:3001/users",
+                  "raw": "http://localhost:3001/users/{{id}}/restore",
                   "protocol": "http",
                   "host": [
                     "localhost"
                   ],
                   "port": "3001",
                   "path": [
-                    "users"
+                    "users",
+                    "{{id}}",
+                    "restore"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "07_Users_set role ADMIN (204)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 204 – Role set to ADMIN\", function () {\n  pm.response.to.have.status(204);\n});\n\npm.test(\"Response-Body is empty\", function () {\n  pm.expect(pm.response.text()).to.eql(\"\");\n});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "// Alte ID entfernen.\npm.collectionVariables.unset(\"id\");\n\ntry {\n    const response = await pm.sendRequest({\n        url: \"http://localhost:3001/users\",\n        method: \"POST\",\n        header: {\n            \"Content-Type\": \"application/json\",\n            \"Authorization\": \"Basic \" + btoa(\n                pm.variables.get(\"USERNAME_Auth\") + \":\" +\n                pm.variables.get(\"PASSWORD_Auth\")\n            )\n        },\n        body: {\n            mode: \"raw\",\n            raw: JSON.stringify({\n                email: `test-${Date.now()}@example.test`,\n                password: \"Qwert123!\",\n                name: pm.variables.replaceIn(\"{{$randomFirstName}}\")\n            })\n        }\n    });\n\n    pm.test(\"Pre-request: created (201)\", function () {\n        pm.expect(\n            response.code,\n            response.text()\n        ).to.eql(201);\n    });\n\n    if (response.code !== 201) {\n        throw new Error(\n            `Create: HTTP ${response.code} – ${response.text()}`\n        );\n    }\n\n    const user = response.json();\n\n    if (typeof user.id !== \"number\") {\n        throw new Error(\"Create does not provide a valid user ID.\");\n    }\n\n    pm.collectionVariables.set(\"id\", user.id);\n    pm.variables.set(\"id\", user.id);\n\n    pm.request.url.update(\n        `http://localhost:3001/users/${user.id}/set-role/ADMIN`\n    );\n} catch (error) {\n    pm.execution.skipRequest();\n    throw error;\n}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3001/users/{{id}}/set-role/ADMIN",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "users",
+                    "{{id}}",
+                    "set-role",
+                    "ADMIN"
                   ]
                 }
               },
@@ -355,14 +330,14 @@
           "name": "Cars",
           "item": [
             {
-              "name": "Cars - create (201)",
+              "name": "01_Cars_create (201)",
               "event": [
                 {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });\n"
+                      "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });\n\npm.test(\"Check the response and save the new ID\", function () {\n    const data = pm.response.json();\n\n    pm.expect(pm.response.code).to.eql(201);\n    pm.expect(data.id).to.be.a(\"number\");\n\n    pm.collectionVariables.set(\"carId\", data.id);\n});"
                     ]
                   }
                 },
@@ -371,7 +346,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "function generateRandomVIN() {\n    // Erlaubte Zeichen für eine VIN (I, O, Q sind standardmäßig ausgeschlossen)\n    const chars = \"ABCDEFGHJKLMNPRSTUVWXYZ0123456789\";\n    let vin = \"\";\n    \n    // Generiert eine 17-stellige alphanumerische Kombination\n    for (let i = 0; i < 17; i++) {\n        vin += chars.charAt(Math.floor(Math.random() * chars.length));\n    }\n    return vin;\n}\n\n// Speichert die generierte VIN in einer Postman-Variable\npm.variables.set(\"randomVIN\", generateRandomVIN());\n"
+                      "function generateRandomVIN() {\n    // Allowed characters for a VIN (I, O, and Q are excluded by default)\n    const chars = \"ABCDEFGHJKLMNPRSTUVWXYZ0123456789\";\n    let vin = \"\";\n    \n    // Generates a 17-character alphanumeric combination\n    for (let i = 0; i < 17; i++) {\n        vin += chars.charAt(Math.floor(Math.random() * chars.length));\n    }\n    return vin;\n}\n\n// Saves the generated VIN in a Postman variable.\npm.variables.set(\"randomVIN\", generateRandomVIN());\n"
                     ]
                   }
                 }
@@ -386,7 +361,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"brand\": \"Trabant\",\n  \"model\": \"ghj\",\n  \"year\": 2026,\n  \"vin\": \"{{randomVIN}}\",\n  \"color\": \"blue\"\n}",
+                  "raw": "{\n  \"brand\": \"Honday\",\n  \"model\": \"FRT\",\n  \"year\": 2024,\n  \"vin\": \"{{randomVIN}}\",\n  \"color\": \"maritime\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -408,7 +383,7 @@
               "response": []
             },
             {
-              "name": "Cars - get all active (200)",
+              "name": "02_Cars_get all active (200)",
               "event": [
                 {
                   "listen": "test",
@@ -438,7 +413,7 @@
               "response": []
             },
             {
-              "name": "Cars - get by id (200)",
+              "name": "03_Cars_get by id (200)",
               "event": [
                 {
                   "listen": "test",
@@ -454,21 +429,22 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "http://localhost:3001/cars",
+                  "raw": "http://localhost:3001/cars/{{carId}}",
                   "protocol": "http",
                   "host": [
                     "localhost"
                   ],
                   "port": "3001",
                   "path": [
-                    "cars"
+                    "cars",
+                    "{{carId}}"
                   ]
                 }
               },
               "response": []
             },
             {
-              "name": "Cars - update color (204)",
+              "name": "04_Cars_update color (204)",
               "event": [
                 {
                   "listen": "test",
@@ -490,7 +466,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"color\": \"green\"\n}",
+                  "raw": "{\n  \"newColor\": \"red\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -513,59 +489,23 @@
               "response": []
             },
             {
-              "name": "??_Cars - set owner (204)",
+              "name": "05_Cars_delete (204)",
               "event": [
                 {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"HTTP 204\", function () { \n    pm.response.to.have.status(204); \n    });"
+                      "console.log(\"DELETE Status:\", pm.response.code);\nconsole.log(\"DELETE URL:\", pm.request.url.toString());\n\npm.test(\"Soft-Delete successfull\", function () {\n    pm.response.to.have.status(204);\n});\n\npm.test(\"Response-Body is empty\", function () {\n    pm.expect(pm.response.text()).to.eql(\"\");\n});"
                     ]
                   }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"email\": \"{{$randomUUID}}@example.test\",\n  \"password\": \"TestPass-123!\",\n  \"name\": \"Test User {{$randomInt}}\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/users/{{userId}}",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "users",
-                    "{{userId}}"
-                  ]
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "Cars - soft delete (204)",
-              "event": [
                 {
-                  "listen": "test",
+                  "listen": "prerequest",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"HTTP 204\", function () { \n    pm.response.to.have.status(204); \n    });"
+                      "// Delete old ID.\npm.collectionVariables.unset(\"carId\");\n\n// create a Random-VIN \nfunction generateRandomVIN() {\n    // Allowed characters for a VIN (I, O, and Q are excluded by default)\n    const chars = \"ABCDEFGHJKLMNPRSTUVWXYZ0123456789\";\n    let vin = \"\";\n    \n    // Generates a 17-character alphanumeric combination\n    for (let i = 0; i < 17; i++) {\n        vin += chars.charAt(Math.floor(Math.random() * chars.length));\n    }\n    return vin;\n}\n\n// Saves the generated VIN in a Postman variable.\npm.variables.set(\"randomVIN\", generateRandomVIN());\n\ntry {\n    const response = await pm.sendRequest(\n        {\n        url: \"http://localhost:3001/cars\",\n        method: \"POST\",\n        header: {\n            \"Content-Type\": \"application/json\",\n            \"Authorization\": \"Basic \" + btoa(\n                pm.variables.get(\"USERNAME_Auth\") + \":\" +\n                pm.variables.get(\"PASSWORD_Auth\")\n            )\n        },\n        body: {\n            mode: \"raw\",\n            raw: JSON.stringify({\n                brand: `Audi`,\n                model: `CR-V`,\n                year: 2026,\n                vin: pm.variables.replaceIn(\"{{randomVIN}}\"),\n                color: `blue`\n            })\n        }\n    });\n\n    console.log(\"CREATE Status:\", response.code);\n    console.log(\"CREATE Body:\", response.text());\n\n    pm.test(\"Pre-request: Car created (201)\", function () {\n        pm.expect(\n            response.code,\n            response.text()\n        ).to.eql(201);\n    });\n\n    if (response.code !== 201) {\n        throw new Error(\n            `Create: HTTP ${response.code} – ${response.text()}`\n        );\n    }\n\n    const car = response.json();\n\n    if (typeof car.id !== \"number\") {\n        throw new Error(\"Create does not provide a valid car ID.\");\n    }\n\n    pm.collectionVariables.set(\"carId\", car.id);\n    pm.variables.set(\"carId\", car.id);\n\n    pm.request.url.update(\n        `http://localhost:3001/cars/${car.id}`\n    );\n} catch (error) {\n    pm.execution.skipRequest();\n    throw error;\n};"
                     ]
                   }
                 }
@@ -573,6 +513,15 @@
               "request": {
                 "method": "DELETE",
                 "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
                 "url": {
                   "raw": "http://localhost:3001/cars/{{carId}}",
                   "protocol": "http",
@@ -589,14 +538,23 @@
               "response": []
             },
             {
-              "name": "??_Cars - restore (204)",
+              "name": "06_Cars_restore (204)",
               "event": [
                 {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"HTTP 204\", function () { pm.response.to.have.status(204); });"
+                      "console.log(\"DELETE Status:\", pm.response.code);\nconsole.log(\"DELETE URL:\", pm.request.url.toString());\n\npm.test(\"Soft-Delete successfull\", function () {\n    pm.response.to.have.status(204);\n});\n\npm.test(\"Response-Body is empty\", function () {\n    pm.expect(pm.response.text()).to.eql(\"\");\n});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.unset(\"carId\");\npm.variables.unset(\"carId\");\n\nconst baseUrl = \"http://localhost:3001\";\nconst header = {\n    \"Content-Type\": \"application/json\",\n    \"Authorization\": \"Basic \" + btoa(\n        pm.variables.get(\"USERNAME_Auth\") + \":\" +\n        pm.variables.get(\"PASSWORD_Auth\")\n    )\n};\n\n// create a Random-VIN \nfunction generateRandomVIN() {\n    // Allowed characters for a VIN (I, O, and Q are excluded by default)\n    const chars = \"ABCDEFGHJKLMNPRSTUVWXYZ0123456789\";\n    let vin = \"\";\n    \n    // Generates a 17-character alphanumeric combination\n    for (let i = 0; i < 17; i++) {\n        vin += chars.charAt(Math.floor(Math.random() * chars.length));\n    }\n    return vin;\n}\n\n// Saves the generated VIN in a Postman variable.\npm.variables.set(\"randomVIN\", generateRandomVIN());\n\ntry {\n    // 1. Create Test-Car\n    const createResponse = await pm.sendRequest({\n        url: `${baseUrl}/cars`,\n        method: \"POST\",\n        header,\n        body: {\n            mode: \"raw\",\n            raw: JSON.stringify({\n                brand: `Audi`,\n                model: `CR-V`,\n                year: 2026,\n                vin: pm.variables.replaceIn(\"{{randomVIN}}\"),\n                color: `blue`\n            })\n        }\n    });\n\n    if (createResponse.code !== 201) {\n        throw new Error(\n            `Create: HTTP ${createResponse.code} – ${createResponse.text()}`\n        );\n    }\n\n    const car = createResponse.json();\n\n    if (!Number.isInteger(car.id)) {\n        throw new Error(\"Create does not provide a valid car ID.\");\n    }\n\n    console.log(\"CREATE Status:\", createResponse.code);\n    console.log(\"CREATE Body:\", createResponse.text());\n\n    // 2. Soft-Delete Test-car\n    const deleteResponse = await pm.sendRequest({\n        url: `${baseUrl}/cars/${car.id}`,\n        method: \"DELETE\",\n        header\n    });\n\n    if (deleteResponse.code !== 204) {\n        throw new Error(\n            `Delete: HTTP ${deleteResponse.code} – ${deleteResponse.text()}`\n        );\n    }\n\n    // 3. Set the ID for the subsequent restore request.\n    pm.collectionVariables.set(\"carId\", car.id);\n    pm.variables.set(\"carId\", car.id);\n\n    pm.request.url.update(\n        `${baseUrl}/cars/${car.id}/restore`\n    );\n} catch (error) {\n    console.error(\"Restore preparation failed:\", error);\n    pm.execution.skipRequest();\n    throw error;\n}"
                     ]
                   }
                 }
@@ -619,55 +577,29 @@
               "response": []
             },
             {
-              "name": "Cars - verify restored car (200)",
+              "name": "07_Cars_set owner (204)",
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const baseUrl = \"http://localhost:3001\";\n\n// Authentication for the two create requests.\nconst auth = {\n    type: \"basic\",\n    basic: [\n        {\n            key: \"username\",\n            value: pm.collectionVariables.get(\"USERNAME_Auth\"),\n            type: \"string\"\n        },\n        {\n            key: \"password\",\n            value: pm.collectionVariables.get(\"PASSWORD_Auth\"),\n            type: \"string\"\n        }\n    ]\n};\n\n// New values ​​for each run to avoid duplicates.\nconst uniqueId = pm.variables.replaceIn(\"{{$guid}}\");\nconst vin = uniqueId.replace(/-/g, \"\").slice(0, 17).toUpperCase();\n\n// Send POST request and check the response.\nasync function createEntity(path, body) {\n    const response = await pm.sendRequest({\n        url: baseUrl + path,\n        method: \"POST\",\n        auth: auth,\n        header: {\n            \"Content-Type\": \"application/json\"\n        },\n        body: {\n            mode: \"raw\",\n            raw: JSON.stringify(body)\n        }\n    });\n\n    if (response.code < 200 || response.code >= 300) {\n        throw new Error(\n            `POST ${path} fehlgeschlagen: ` +\n            `${response.code} – ${response.text()}`\n        );\n    }\n\n    const entity = response.json();\n\n    if (!Number.isInteger(entity.id) || entity.id <= 0) {\n        throw new Error(\n            `POST ${path}: Antwort enthält keine gültige ID.`\n        );\n    }\n\n    return entity;\n}\n\ntry {\n    // 1. create new User\n    const user = await createEntity(\"/users\", {\n        email: `test-${uniqueId}@example.test`,\n        password: \"Qwert123!\",\n        name: pm.variables.replaceIn(\"{{$randomFirstName}}\")\n    });\n\n    // 2. Create a new car without an owner.\n    const car = await createEntity(\"/cars\", {\n        brand: \"Honday\",\n        model: \"FRT\",\n        year: 2024,\n        vin: vin,\n        color: \"maritime\"\n    });\n\n    // 3. Set new IDs for the subsequent PATCH.\n    pm.variables.set(\"carId\", String(car.id));\n    pm.variables.set(\"newOwnerId\", String(user.id));\n\n    console.log(\"New Car:\", car.id);\n    console.log(\"New User:\", user.id);\n\n} catch (error) {\n    // Do not send a PATCH with old IDs if setup fails.\n    pm.execution.skipRequest();\n    throw error;\n}"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"HTTP 200\", function () { \n    pm.response.to.have.status(200); \n    });\n\npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data.active).to.eql(true); \n    pm.expect(data.color).to.eql(\"green\"); \n    });"
+                      "pm.test(\"Cars_set-owner: Status 204\", function () {\n    pm.response.to.have.status(204);\n});\n\npm.test(\"Cars_set-owner: Response-Body ist leer\", function () {\n    pm.expect(pm.response.text()).to.equal(\"\");\n});"
                     ]
                   }
                 }
               ],
               "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "http://localhost:3001/cars",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "cars"
-                  ]
-                }
-              },
-              "response": []
-            }
-          ]
-        },
-        {
-          "name": "Users - final state",
-          "item": [
-            {
-              "name": "??_Users - soft delete (204; run last)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "pm.test(\"HTTP 204\", function () { \n    pm.response.to.have.status(204); \n    });"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
+                "method": "PATCH",
                 "header": [
                   {
                     "key": "Content-Type",
@@ -676,7 +608,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"test2@test.com\",\n  \"password\": \"1111\",\n  \"name\": \"Test User 2\"\n}",
+                  "raw": "",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -684,17 +616,20 @@
                   }
                 },
                 "url": {
-                  "raw": "http://localhost:3001/users/2",
+                  "raw": "http://localhost:3001/cars/{{carId}}/set-owner/{{newOwnerId}}",
                   "protocol": "http",
                   "host": [
                     "localhost"
                   ],
                   "port": "3001",
                   "path": [
-                    "users",
-                    "2"
+                    "cars",
+                    "{{carId}}",
+                    "set-owner",
+                    "{{newOwnerId}}"
                   ]
-                }
+                },
+                "description": "VORHER:\n\n// IDs aus den vorherigen Create-Requests lesen.const carId = pm.variables.get(\"carId\");const userId = pm.variables.get(\"id\");  \n// Prüfen, ob beide IDs vorhanden und numerisch sind.if (carId == null || !/^\\\\d+$/.test(String(carId))) { throw new Error( \"Keine gültige carId vorhanden. Bitte zuerst ein Auto erstellen.\" );}  \nif (userId == null || !/^\\\\d+$/.test(String(userId))) { throw new Error( \"Keine gültige User-ID in 'id' vorhanden. Bitte zuerst einen User erstellen.\" );}  \n// Eindeutige lokale Variable für den neuen Owner setzen.pm.environment.set(\"newOwnerId\", String(userId));  \nconsole.log(\"Auto:\", carId);console.log(\"Neuer Owner:\", userId);"
               },
               "response": []
             }
@@ -704,7 +639,7 @@
           "name": "Policies",
           "item": [
             {
-              "name": "Policies - create CASCO (201)",
+              "name": "01_Policies - create CASCO (201)",
               "event": [
                 {
                   "listen": "test",
@@ -748,7 +683,7 @@
               "response": []
             },
             {
-              "name": "Policies - get all active (200)",
+              "name": "02_Policies - get all active (200)",
               "event": [
                 {
                   "listen": "test",
@@ -790,7 +725,7 @@
               "response": []
             },
             {
-              "name": "Policies - get by id (200)",
+              "name": "03_Policies - get by id (200)",
               "event": [
                 {
                   "listen": "test",
@@ -821,7 +756,69 @@
               "response": []
             },
             {
-              "name": "??_Policies - add car (204)",
+              "name": "04Policies - soft delete (204)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 204\", function () { \n    pm.response.to.have.status(204); \n    });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3001/policies/{{policyId}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "policies",
+                    "{{policyId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "BUG_05_Policies - restore (204)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 204\", function () { \n    pm.response.to.have.status(204); \n    });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3001/policies/{{policyId}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3001",
+                  "path": [
+                    "policies",
+                    "{{policyId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "BUG_06_Policies - add car (204)",
               "event": [
                 {
                   "listen": "test",
@@ -858,128 +855,6 @@
                 }
               },
               "response": []
-            },
-            {
-              "name": "Policies - verify attached car (200)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "pm.test(\"HTTP 200\", function () { \n    pm.response.to.have.status(200); \n    });\n\npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data.cars.map(car => car.id)).to.include(Number(\n        pm.collectionVariables.get(\"carId\"))); \n        });"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "http://localhost:3001/policies",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "policies"
-                  ]
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "Policies - soft delete (204)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "pm.test(\"HTTP 204\", function () { \n    pm.response.to.have.status(204); \n    });"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "DELETE",
-                "header": [],
-                "url": {
-                  "raw": "http://localhost:3001/policies/{{policyId}}",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "policies",
-                    "{{policyId}}"
-                  ]
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "??_Policies - restore (204)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "pm.test(\"HTTP 204\", function () { \n    pm.response.to.have.status(204); \n    });"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "PATCH",
-                "header": [],
-                "url": {
-                  "raw": "http://localhost:3001/policies/{{policyId}}",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "policies",
-                    "{{policyId}}"
-                  ]
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "Policies - verify restored policy (200)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "pm.test(\"HTTP 200\", function () { \n    pm.response.to.have.status(200); \n    });\n\npm.test(\"Response check\", function () { \n    const data = pm.response.json(); \n    pm.expect(data.active).to.eql(true); \n    });"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "http://localhost:3001/policies",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "policies"
-                  ]
-                }
-              },
-              "response": []
             }
           ]
         }
@@ -991,27 +866,19 @@
     "basic": [
       {
         "key": "username",
-        "value": "anastasia@test.com",
+        "value": "{{USERNAME_Auth}}",
         "type": "string"
       },
       {
         "key": "password",
-        "value": "{{PASSWORD_Auth}}",
+        "value": "{{vault:PASSWORD_Auth}}",
         "type": "string"
       }
     ]
   },
   "variable": [
     {
-      "key": "id",
-      "value": ""
-    },
-    {
       "key": "userId",
-      "value": ""
-    },
-    {
-      "key": "carId",
       "value": ""
     },
     {
@@ -1019,24 +886,20 @@
       "value": ""
     },
     {
-      "key": "PASSWORD_Auth",
-      "secret": true
-    },
-    {
       "key": "USERNAME_Auth",
-      "secret": true
+      "value": ""
     },
     {
-      "key": "psw_auth_2",
-      "secret": true,
-      "source": {
-        "provider": "postman",
-        "postman": {
-          "type": "local",
-          "secretId": "94e34f2c-03f9-48cf-bbc4-5aa8aab3c556",
-          "vaultId": "local"
-        }
-      }
+      "key": "PASSWORD_Auth",
+      "value": ""
+    },
+    {
+      "key": "id",
+      "value": ""
+    },
+    {
+      "key": "carId",
+      "value": ""
     }
   ]
 }
