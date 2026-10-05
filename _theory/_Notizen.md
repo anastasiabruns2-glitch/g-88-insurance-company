@@ -55,3 +55,13 @@ Postman aktualisiert eine importierte Collection nicht automatisch, wenn sich di
 << Create-Request senden
    Sende Users_create customer (201) erneut. Bei Erfolg sollte Postman 201 anzeigen.
    Die Felder im JSON-Body sind für den neu anzulegenden User. Dieses Passwort ist nicht das Passwort für User 31. Der Code setzt neue User außerdem immer auf die Rolle CUSTOMER; dieser Request kann keinen Admin oder Agent anlegen.
+
+* Für Confirmation:
+  npm install nodemailer@^9.1.1
+  npm install --save-dev @types/nodemailer
+  npm install nodemailer
+  npm install @nestjs/config
+  npm install @nestjs-modules/mailer
+
+
+* 
