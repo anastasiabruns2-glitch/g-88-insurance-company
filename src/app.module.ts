@@ -7,6 +7,9 @@ import { AuthModule } from './auth/auth.module';
 import { APP_GUARD } from '@nestjs/core';
 import { AuthGuard } from './auth/guards/auth.guard';
 import { RolesGuard } from './auth/guards/roles.guard';
+import { ConfirmationCodesModule } from './confirmation-codes/confirmation-codes.module';
+import { EmailModule } from './email/email.module';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
@@ -14,6 +17,11 @@ import { RolesGuard } from './auth/guards/roles.guard';
     CarsModule,
     PoliciesModule,
     AuthModule,
+    ConfirmationCodesModule,
+    EmailModule,
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: 'localhost',
