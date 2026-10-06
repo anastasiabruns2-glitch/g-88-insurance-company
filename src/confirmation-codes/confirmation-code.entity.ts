@@ -18,7 +18,7 @@ export class ConfirmationCode {
   @Column({ name: 'expiration', unique: false, nullable: false })
   expiration: Date;
 
-  @ManyToOne(() => User, { nullable: false })
+  @ManyToOne((): typeof User => User, { nullable: false })
   @JoinColumn({ name: 'user_id' })
   user: User;
 }

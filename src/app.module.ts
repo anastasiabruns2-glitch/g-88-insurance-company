@@ -10,6 +10,7 @@ import { RolesGuard } from './auth/guards/roles.guard';
 import { ConfirmationCodesModule } from './confirmation-codes/confirmation-codes.module';
 import { EmailModule } from './email/email.module';
 import { ConfigModule } from '@nestjs/config';
+import { AiModule } from './ai/ai.module';
 
 @Module({
   imports: [
@@ -19,18 +20,19 @@ import { ConfigModule } from '@nestjs/config';
     AuthModule,
     ConfirmationCodesModule,
     EmailModule,
-    ConfigModule.forRoot({
-      isGlobal: true,
-    }),
+    AiModule,
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: 'localhost',
       port: 5432,
       username: 'hakanbruns',
       password: '',
-      database: 'q88m_insurance_company',
+      database: 'g88_insurance_company',
       autoLoadEntities: true,
       synchronize: true,
+    }),
+    ConfigModule.forRoot({
+      isGlobal: true,
     }),
   ],
   providers: [
