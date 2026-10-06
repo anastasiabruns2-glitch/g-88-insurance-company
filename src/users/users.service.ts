@@ -11,13 +11,17 @@ import { EntityNotFoundException } from '../exceptions/types/entity-not-found.ex
 import { EntityUpdateException } from '../exceptions/types/entity-update.exception';
 import * as bcrypt from 'bcrypt';
 import { UserIsNotConfirmedException } from '../exceptions/types/user-is-not-confirmed.exception';
+import { EmailService } from '../email/email.service';
 import { RegistrationException } from '../exceptions/types/registration.exception';
+import { ConfirmationCodesService } from '../confirmation-codes/confirmation-codes.service';
 
 @Injectable()
 export class UsersService {
   constructor(
     private readonly repository: UsersRepository,
     private readonly mapper: UsersMapper,
+    private readonly emailService: EmailService,
+    private readonly confirmationCodesService: ConfirmationCodesService,
   ) {}
 
   async create(saveDto: UserSaveDto): Promise<UserDto> {
@@ -131,6 +135,14 @@ export class UsersService {
 
     await this.repository.save(user);
 
-    // TODO отправить письмо
+    await this.emailService.sendConfirmationEmail(user);
+  }
+
+  async confirmRegistration(codeValue: string): Promise<void> {
+    const user: User =
+      await this.confirmationCodesService.validateCodeAndGetUser(codeValue);
+
+    user.active = true;
+    await this.repository.save(user);
   }
 }

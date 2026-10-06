@@ -63,5 +63,10 @@ Postman aktualisiert eine importierte Collection nicht automatisch, wenn sich di
   npm install @nestjs/config
   npm install @nestjs-modules/mailer
 
+* Für Google Module AI Agent Antwort:
+  npm install @google/genai
 
-* 
+* Login in die DB:
+  username: 'hakanbruns',
+  password: '',
+  database: 'g88_insurance_company',

@@ -1,9 +1,11 @@
 import { Module } from '@nestjs/common';
-import { ConfirmationCodesModule } from '../confirmation-codes/confirmation-codes.module';
-import { ConfigModule, ConfigService } from '@nestjs/config';
+import { EmailService } from './email.service';
 import { MailerModule } from '@nestjs-modules/mailer';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { ConfirmationCodesModule } from '../confirmation-codes/confirmation-codes.module';
 
 @Module({
+  providers: [EmailService],
   imports: [
     ConfirmationCodesModule,
     MailerModule.forRootAsync({
@@ -28,6 +30,6 @@ import { MailerModule } from '@nestjs-modules/mailer';
       }),
     }),
   ],
-  exports: [],
+  exports: [EmailService],
 })
 export class EmailModule {}
