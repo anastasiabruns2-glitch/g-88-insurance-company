@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { AiChatRequestDto } from './dto/ai-chat-request.dto';
 import { GeminiClient } from './clients/gemini.client';
-// import { OpenAiClient } from './clients/openai.client';
+import { OpenAiClient } from './clients/openai.client';
 import { ConfigService } from '@nestjs/config';
 import { ConfigurationException } from '../exceptions/types/configuration.exception';
 
@@ -11,7 +11,7 @@ export class AiService {
   
   constructor(
     private readonly geminiClient: GeminiClient,
-    //private readonly openAiClient: OpenAiClient,
+    private readonly openAiClient: OpenAiClient,
     private readonly configService: ConfigService,
   ) {
     this.primaryGenerationProvider = this.configService.getOrThrow(
@@ -21,8 +21,8 @@ export class AiService {
 
   async generateResponse(chatRequestDto: AiChatRequestDto): Promise<string> {
     switch (this.primaryGenerationProvider) {
-      // case 'openai':
-      //   return this.openAiClient.generateContent(chatRequestDto.message);
+      case 'openai':
+        return this.openAiClient.generateContent(chatRequestDto.message);
       case 'google':
         return this.geminiClient.generateContent(chatRequestDto.message);
       default:

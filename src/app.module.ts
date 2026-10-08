@@ -11,6 +11,8 @@ import { ConfirmationCodesModule } from './confirmation-codes/confirmation-codes
 import { EmailModule } from './email/email.module';
 import { ConfigModule } from '@nestjs/config';
 import { AiModule } from './ai/ai.module';
+import { IngestionModule } from './ingestion/ingestion.module';
+import { VectorStorageModule } from './vector-storage/vector-storage.module';
 
 @Module({
   imports: [
@@ -21,13 +23,15 @@ import { AiModule } from './ai/ai.module';
     ConfirmationCodesModule,
     EmailModule,
     AiModule,
+    IngestionModule,
+    VectorStorageModule,
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: 'localhost',
       port: 5432,
       username: 'hakanbruns',
       password: '',
-      database: 'g88_insurance_company',
+      database: 'q88m_insurance_company',
       autoLoadEntities: true,
       synchronize: true,
     }),
