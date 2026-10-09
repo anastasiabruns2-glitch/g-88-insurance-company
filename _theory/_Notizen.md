@@ -66,7 +66,19 @@ Postman aktualisiert eine importierte Collection nicht automatisch, wenn sich di
 * Für Google Module AI Agent Antwort:
   npm install @google/genai
 
-* Login in die DB:
-  username: 'hakanbruns',
-  password: '',
-  database: 'g88_insurance_company',
+* Docker Befehl für Terminal, um die EMBEDDING Base zu installieren:
+  docker run -d --name qdrant -p 6333:6333 -v qdrant_storage:/qdrant/storage qdrant/qdrant
+* Zum runterladen der Qdrant:
+  https://github.com/qdrant/qdrant-web-ui
+* 👉 qdrant-x86_64-apple-darwin.tar.gz
+
+* --> Unbedingt danach hier im Terminal diesen Befehl:
+npm install langchain @langchain/openai @langchain/google-genai @langchain/qdrant
+
+* Webseite Qdrant:
+  http://localhost:6333/dashboard#/collections
+
+* Multer Bibliothek für ingestion_controller:
+  npm install multer
+  npm install -D @types/multer 
+
