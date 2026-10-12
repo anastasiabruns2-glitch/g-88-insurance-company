@@ -20,8 +20,9 @@ export class IngestionService {
     // очистить файл от мусора (лишние пробелы)
     const cleanedText: string = this.cleanService.cleanText(text);
 
-    // разбить очищенный текст на чанки (пока заглушка)
-    const chunks: string[] = this.chunkingService.getChunks(cleanedText);
+    // разбить очищенный текст на чанки
+    const chunks: string[] =
+      this.chunkingService.chunkBySizeWithOverlap(cleanedText);
 
     // полученные чанки передать в storageService для сохранения в БД
     await this.storageService.saveToDb(chunks);
