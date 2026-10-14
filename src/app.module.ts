@@ -13,6 +13,7 @@ import { ConfigModule } from '@nestjs/config';
 import { AiModule } from './ai/ai.module';
 import { IngestionModule } from './ingestion/ingestion.module';
 import { VectorStorageModule } from './vector-storage/vector-storage.module';
+import { ChatModule } from './chat/chat.module';
 
 @Module({
   imports: [
@@ -25,13 +26,14 @@ import { VectorStorageModule } from './vector-storage/vector-storage.module';
     AiModule,
     IngestionModule,
     VectorStorageModule,
+    ChatModule,
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: 'localhost',
       port: 5432,
-      username: 'postgres',
-      password: 'qwerty123',
-      database: 'g_88_insurance_company',
+      username: 'hakanbruns',
+      password: '',
+      database: 'q88m_insurance_company',
       autoLoadEntities: true,
       synchronize: true,
     }),
