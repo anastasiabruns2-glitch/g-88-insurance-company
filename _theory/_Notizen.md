@@ -82,3 +82,10 @@ npm install langchain @langchain/openai @langchain/google-genai @langchain/qdran
   npm install multer
   npm install -D @types/multer 
 
+* Test: 
+curl http://localhost:6333/
+curl http://localhost:6333/collections
+
+* PDF Parse Bibliothek:
+  npm install pdf-parse mammoth
+* 
