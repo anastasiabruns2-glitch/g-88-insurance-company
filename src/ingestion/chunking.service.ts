@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { ConfigurationException } from '../exceptions/types/configuration.exception';
+import { Document } from 'langchain';
 
 @Injectable()
 export class ChunkingService {
@@ -31,7 +32,29 @@ export class ChunkingService {
     return result;
   }
 
-  chunkBySizeWithOverlap(text: string): string[] {
+  chunkBySizeWithOverlap(texts: string[], fileName: string): Document[] {
+    const chunks: Document[] = [];
+
+    for (let i: number = 0; i < texts.length; i++) {
+      const currentText: string = texts[i];
+
+      if (currentText && currentText.trim() !== '') {
+        const textParts: string[] =
+          this.chunkOneTextBySizeWithOverlap(currentText);
+
+        for (const textPart of textParts) {
+          const chunk: Document = new Document({ pageContent: textPart });
+          chunk.metadata.docTitle = fileName;
+          chunk.metadata.page = i + 1;
+          chunks.push(chunk);
+        }
+      }
+    }
+
+    return chunks;
+  }
+
+  private chunkOneTextBySizeWithOverlap(text: string): string[] {
     const chunkSize: number = this.getChunkSize();
     const overlap: number = this.getOverlap(chunkSize);
 
