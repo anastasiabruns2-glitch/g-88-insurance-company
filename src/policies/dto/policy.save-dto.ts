@@ -1,13 +1,12 @@
 import { InsuranceType } from '../enums/insurance-type.enum';
 import { ApiProperty } from '@nestjs/swagger';
-import { IsDate, IsEnum, Min, Validate } from 'class-validator';
+import { Min, Validate } from 'class-validator';
 import { CoverageValidator } from '../validation/coverage.validator';
 import { DatesValidator } from '../validation/dates.validator';
 import { Type } from 'class-transformer';
 
 export class PolicySaveDto {
   @ApiProperty({ enum: InsuranceType })
-  @IsEnum(InsuranceType)
   type: InsuranceType;
 
   @ApiProperty()
@@ -35,6 +34,5 @@ export class PolicySaveDto {
 
   @ApiProperty()
   @Type((): DateConstructor => Date)
-  @IsDate()
   expiresAt: Date;
 }
