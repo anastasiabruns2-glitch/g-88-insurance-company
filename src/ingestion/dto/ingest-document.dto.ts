@@ -1,4 +1,4 @@
-import { IsArray, IsNotEmpty, IsString } from 'class-validator';
+import { IsArray, IsBoolean, IsNotEmpty, IsString } from 'class-validator';
 import { Transform, TransformFnParams } from 'class-transformer';
 
 export class IngestDocumentDto {
@@ -18,4 +18,18 @@ export class IngestDocumentDto {
   @IsString()
   @IsNotEmpty()
   language: string;
+
+  @Transform(({ value }: TransformFnParams): boolean | string => {
+    if (value === 'true') {
+      return true;
+    }
+
+    if (value === 'false') {
+      return false;
+    }
+
+    return value;
+  })
+  @IsBoolean()
+  publicAccess: boolean;
 }
