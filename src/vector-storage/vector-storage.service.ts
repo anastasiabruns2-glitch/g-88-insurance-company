@@ -4,7 +4,8 @@ import { QdrantVectorStore } from '@langchain/qdrant';
 import { ConfigService } from '@nestjs/config';
 import { DocumentInterface } from '@langchain/core/documents';
 import { FilterService } from './filter.service';
-import { SearchFilter } from './filters/search-filter';
+import { Role } from '../users/enums/role.enum';
+import { SearchFilterAnd } from './filters/search-filter-and';
 
 @Injectable()
 export class VectorStorageService {
@@ -25,12 +26,18 @@ export class VectorStorageService {
   async getRelevantChunks(
     request: string,
     insuranceType: string,
+    userRole: Role,
   ): Promise<string[]> {
-    const filter: SearchFilter =
-      this.filterService.createSearchFilter(insuranceType);
+    const onlyPublicDocs: boolean = userRole === Role.CUSTOMER;
 
-    const result: DocumentInterface[] =
-      await this.vectorStore.similaritySearch(request, this.topKValue, filter);
+    const filter: SearchFilterAnd =
+      this.filterService.createSearchFilter(insuranceType, onlyPublicDocs);
+
+    const result: DocumentInterface[] = await this.vectorStore.similaritySearch(
+      request,
+      this.topKValue,
+      filter,
+    );
     return this.mapDocumentsToTexts(result);
   }
 

@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { VectorStorageService } from '../vector-storage/vector-storage.service';
 import { AiService } from '../ai/ai.service';
 import { PromptService } from './prompt.service';
+import { Role } from '../users/enums/role.enum';
 
 @Injectable()
 export class ChatService {
@@ -11,7 +12,7 @@ export class ChatService {
     private readonly promptService: PromptService,
   ) {}
 
-  async generateResponse(request: string): Promise<string> {
+  async generateResponse(request: string, userRole: Role): Promise<string> {
     let prompt: string =
       this.promptService.createPromptForInsuranceType(request);
 
@@ -24,7 +25,11 @@ export class ChatService {
     console.log(insuranceType + '\n');
 
     const relevantChunks: string[] =
-      await this.vectorStorageService.getRelevantChunks(request, insuranceType);
+      await this.vectorStorageService.getRelevantChunks(
+        request,
+        insuranceType,
+        userRole,
+      );
 
     prompt = this.promptService.createPromptForUserRequest(
       relevantChunks,
