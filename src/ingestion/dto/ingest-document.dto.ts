@@ -39,11 +39,11 @@ export class IngestDocumentDto {
   })
   @IsBoolean()
   publicAccess: boolean;
-
+  
   @IsString()
   @IsNotEmpty()
   documentId: string;
-
+  
   @Transform(({ value }: TransformFnParams): number => Number(value))
   @IsInt()
   @Min(1)
