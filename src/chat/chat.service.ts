@@ -26,8 +26,12 @@ export class ChatService {
 
     console.log(`\nChat history has ${chatHistory.length} messages\n`);
 
-    let prompt: string =
-      this.promptService.createPromptForInsuranceType(request);
+    let prompt: string = this.promptService
+      .buildPromptForInsuranceType()
+      .withUserRole(user.role)
+      .withChatHistory(chatHistory)
+      .withQuestion(request)
+      .build();
 
     console.log('\nPrompt:\n');
     console.log(prompt + '\n');
@@ -44,15 +48,25 @@ export class ChatService {
         user.role,
       );
 
-    prompt = this.promptService.createPromptForUserRequest(
-      relevantChunks,
-      request,
-    );
+    prompt = this.promptService
+      .buildPromptForChat()
+      .withUserRole(user.role)
+      .withContext(relevantChunks)
+      .withChatHistory(chatHistory)
+      .withQuestion(request)
+      .build();
 
     console.log('\nPrompt:\n');
     console.log(prompt + '\n');
 
-    return this.aiService.generateResponse(prompt);
+    const aiResponse: string = await this.aiService.generateResponse(prompt);
+
+    console.log('\nAI response:\n');
+    console.log(aiResponse + '\n');
+
+    this.addChatHistoryByUserId(user.id, request, aiResponse);
+
+    return aiResponse;
   }
 
   private getChatHistoryByUserId(userId: number): ChatMessage[] {
